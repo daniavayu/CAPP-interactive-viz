@@ -1,0 +1,21 @@
+indicador,label,group,kind,descripcion,variables,sexo_only
+hito_primera_relacion,Había tenido su primera relación sexual,Hitos a edad fija,hito,"% con primera relación sexual voluntaria a los X años o antes; personas de edad ≥ X+1 (p46_rec, p49)","p46_rec, p49",
+hito_primer_beso,Había dado su primer beso romántico,Hitos a edad fija,hito,"% con primer beso en la boca con connotación romántica a los X años o antes (p45 = 88, nunca ha besado, cuenta como no); personas de edad ≥ X+1 (p45)",p45,
+hito_menarquia,Había tenido su primera menstruación,Hitos a edad fija,hito,% de mujeres con primera menstruación a los X años o antes; mujeres de edad ≥ X+1 (p42),p42,Mujer
+hito_primer_embarazo,Había tenido su primer embarazo,Hitos a edad fija,hito,"% de mujeres con primer embarazo (incluye los que no llegaron a término) a los X años o antes; mujeres de edad ≥ X+1; las que nunca tuvieron relaciones cuentan como sin embarazo (p158, p167, p46_rec)","p158, p167, p46_rec",Mujer
+primera_queria_ese_momento,Quería que ocurriera en ese momento,Primera relación sexual,primera_vez,"Quería que ocurriera en ese momento (p53). Base: personas con primera relación, sin NS/NR",p53,
+primera_prefiere_mas_tarde,Prefería que ocurriera más tarde,Primera relación sexual,primera_vez,"Prefería que ocurriera más tarde (p53). Base: personas con primera relación, sin NS/NR",p53,
+primera_prefiere_antes,Prefería que ocurriera antes,Primera relación sexual,primera_vez,"Prefería que ocurriera antes (p53). Base: personas con primera relación, sin NS/NR",p53,
+primera_indiferente,Le era indiferente el momento,Primera relación sexual,primera_vez,"Le era indiferente el momento (p53). Base: personas con primera relación, sin NS/NR",p53,
+primera_uso_metodo,Usaron algún método anticonceptivo,Primera relación sexual,primera_vez,"Usaron algún método en la primera relación (p56). Base: personas con primera relación, sin NS/NR",p56,
+primera_hablo_embarazo,Hablaron de cómo evitar un embarazo,Primera relación sexual,primera_vez,Antes de la primera relación hablaron de evitar embarazo (p54). Base: personas con primera relación,p54,
+primera_hablo_its,Hablaron de cómo evitar infecciones de transmisión sexual,Primera relación sexual,primera_vez,Antes de la primera relación hablaron de evitar ITS (p55). Base: personas con primera relación,p55,
+primera_condon,Usaron condón,Primera relación sexual,primera_vez,"Usaron condón (masculino o femenino) en la primera relación (p56, p57). Base: personas con primera relación, sin NS/NR en p56","p56, p57_o1-o14",
+primera_pareja_5mas,Su pareja tenía 5 años o más que ella/él,Primera relación sexual,primera_vez,"La otra persona era ≥5 años mayor (p49, p52). Base: personas con primera relación y edad de la pareja conocida","p49, p52",
+educ_sexual_basica,Recibió educación sexual en enseñanza básica,Experiencias y actitudes,actitud,Recibió educación sexual en enseñanza básica (sin NS/NR) (t_p36_1),t_p36_1,
+educ_sexual_media,Recibió educación sexual en enseñanza media,Experiencias y actitudes,actitud,Recibió educación sexual en enseñanza media (sin NS/NR) (t_p36_2),t_p36_2,
+hijo_lgb_acepta,"Si un hijo/a dijera que es homosexual, lesbiana, bisexual u otra orientación: lo/a aceptaría",Experiencias y actitudes,actitud,"Si un hijo/a dijera que es homosexual, lesbiana, bisexual u otra orientación: lo/a aceptaría (sin NS/NR) (p31)",p31,
+hijo_lgb_no_acepta,"Si un hijo/a dijera que es homosexual, lesbiana, bisexual u otra orientación: no lo/a aceptaría",Experiencias y actitudes,actitud,"Si un hijo/a dijera que es homosexual, lesbiana, bisexual u otra orientación: no lo/a aceptaría (sin NS/NR) (p31)",p31,
+hijo_trans_acepta,Si un hijo/a dijera que es trans: lo/a aceptaría,Experiencias y actitudes,actitud,Si un hijo/a dijera que es trans: lo/a aceptaría (sin NS/NR) (p32),p32,
+hijo_trans_no_acepta,Si un hijo/a dijera que es trans: no lo/a aceptaría,Experiencias y actitudes,actitud,Si un hijo/a dijera que es trans: no lo/a aceptaría (sin NS/NR) (p32),p32,
+aborto_acuerdo,De acuerdo: una mujer debe tener derecho a interrumpir un embarazo si no desea ser madre,Experiencias y actitudes,actitud,% de acuerdo o muy de acuerdo con que una mujer debe tener derecho a interrumpir un embarazo si no desea ser madre (i_5_p28). Excluye NS/NR,i_5_p28,

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let’s talk about the things that make us uncomfortable</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== HEADER: ENSSEX color dots + title + introduction (static text) ===== -->
+<div class="hero"><div class="in">
+  <div class="dots"><i style="background:#85cdd4"></i><i style="background:#a2d4cd"></i><i style="background:#fecb5b"></i><i style="background:#fed378"></i><i style="background:#be80b7"></i><i style="background:#d3a9cf"></i><i style="background:#8878b7"></i><i style="background:#aca1ce"></i><i style="background:#63c9ee"></i><i style="background:#a1dbf5"></i></div>
+  <h1>Let’s talk about the things that make us uncomfortable</h1>
+  <p class="lede">Chile is a conservative country. Most of its people are Christian, and abortion is legal only under three circumstances. There has been a lot of progress, but there is still a long road ahead. A good place to start: in 2022-23 the Ministry of Health ran a groundbreaking national survey on health, sexuality and gender, and for the first time in decades we have the data to start <b>talking</b>. <span class="yr">ENSSEX 2022-23</span></p>
+</div></div>
+<div class="wrap">
+
+  <!-- ===== TABS: each button shows one view (see the "tabs" section at the end of tab1_generations.js) ===== -->
+  <nav class="tabs" id="tabs">
+    <button class="on" data-view="main">Generations over time</button>
+    <button data-view="first">How did the first time happen?</button>
+  </nav>
+
+  <!-- ===== TAB 1: main chart ===== -->
+  <div id="view-main">
+  <!-- ===== CONTROLS =====
+       The <select> elements and buttons are empty on purpose: JavaScript fills them in buildControls()
+       (so the list of indicators comes from the data and is never typed by hand). -->
+  <div class="controls">
+    <div class="ctl"><label for="ind">Indicator</label><select id="ind"></select></div>
+    <div class="ctl"><label>Sex at birth</label>
+      <div class="seg" id="sexSeg"></div><div class="hint" id="sexHint"></div></div>
+    <div class="ctl"><label for="reg">Region</label><select id="reg" style="min-width:170px"></select></div>
+    <div class="ctl" id="ageCtl"><label for="age">Reference age</label>
+      <div class="agebox"><input type="range" id="age"><b id="ageVal"></b></div></div>
+  </div>
+
+  <!-- ===== MAIN CHART =====
+       Each element with an id (mainTitle, mainSub, chips, mainChart...) is a "slot" that JavaScript fills in render().
+       #mainChart is where the SVG is drawn. -->
+  <div class="grid">
+    <div class="card" id="mainCard">
+      <h2 id="mainTitle"></h2>
+      <p class="sub" id="mainSub"></p>
+      <div class="chips" id="chips"></div>
+      <label class="only"><input type="checkbox" id="only"> Show only the selected generations <span>(pick up to two)</span></label>
+      <div id="legend"></div>
+      <div id="mainChart"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===== TAB 2: "How did the first time happen?" (stacked area chart built with D3) =====
+       The elements with an id starting with "first" are filled by tab2_first_time.js. -->
+  <div id="view-first" hidden>
+    <section class="card">
+      <h2 id="firstTitle"></h2>
+      <p class="sub">Each colored band is the share of people (among those who have had sex) in that category, for people born around each year. Hover to read the values, and click a band or a label to highlight it.</p>
+      <div class="row">
+        <div><label class="k">Question</label><div class="seg" id="firstSeg"></div></div>
+        <div class="hint" id="firstHint"></div>
+      </div>
+      <svg id="firstChart" viewBox="0 0 1000 440" role="img" aria-label="Stacked area chart of categories by year of birth"></svg>
+    </section>
+  </div>
+
+  <!-- Source and method (static text) -->
+  <footer>
+    <b>Source.</b> Ministry of Health of Chile, National Survey of Health, Sexuality and Gender (ENSSEX) 2022-2023, <a href="https://epi.minsal.cl/bases-de-datos">epi.minsal.cl/bases-de-datos</a>. Adults aged 18+ in urban communes (n = 20,392).
+    <b>Method.</b> Percentages weighted with the survey expansion factor <code>w_personas_cal</code>; error bars = 95 % confidence interval using the complex survey design (strata and clusters). Generation is computed as 2023 minus age, so it can be off by one year. Groups with fewer than 30 cases are flagged as unreliable. Question numbers in parentheses (Q) refer to the ENSSEX codebook.
+  </footer>
+</div>
+<!-- Tooltip container; its content and position are set by showTip() (tab 1) and tab2_first_time.js (tab 2) -->
+<div id="tip"></div>
+
+<!-- Scripts are plain (non-module) files, so this page works when opened straight from disk. Order matters. -->
+<script src="d3.v7.min.js"></script>
+<script src="tab1_generations_data.js"></script>
+<script src="tab2_first_time_data.js"></script>
+<script src="tab1_generations.js"></script>
+<script src="tab2_first_time.js"></script>
+</body>
+</html>

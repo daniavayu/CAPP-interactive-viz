@@ -1,0 +1,82 @@
+  /* ============ STYLES (CSS) ============
+     This file defines how the page looks: colors, sizes, spacing.*/
+
+  :root{
+    --surface:#fcf8ff; --panel:#ffffff; --line:#e7dcf0; --grid:#f0e8f6; --lav:#f5e1ff;
+    --ink:#44546a; --ink2:#5f6b7d; --ink3:#8a93a3;
+    --accent:#8878b7; --accent-dark:#4a3d78; --pink:#e86ea2; --ghost:#c9c8c2;
+    --c1:#c3b8e0; --c2:#aca1ce; --c3:#9888c1; --c4:#8878b7; --c5:#6a5a9c; --c6:#4a3d78;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+  /* Header: lavender strip with the color dots, the title and the introduction */
+  .hero{background:var(--lav)}
+  .hero .in{max-width:1120px;margin:0 auto;padding:26px 24px 28px}
+  .dots{display:flex;gap:7px;margin:0 0 14px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
+  .yr{display:inline-block;background:var(--pink);color:#fff;font-weight:700;border-radius:8px;padding:1px 9px;font-size:15px;letter-spacing:.02em;margin-left:10px;vertical-align:middle}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 24px 64px}
+  .badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--ink2);margin-bottom:12px;background:#fff}
+  h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+  .lede{margin:0;color:var(--ink2);max-width:780px;font-size:16.5px;line-height:1.55}
+  .lede .yr{margin-left:6px;font-size:12.5px;vertical-align:1px}
+
+  /* Controls bar (indicator, sex, region, age): a white card with the elements in a row */
+  .controls{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:flex-end;margin:24px 0 18px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .ctl label{display:block;font-size:11.5px;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+  select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:200px;max-width:340px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{font:inherit;border:0;background:#fff;padding:8px 14px;cursor:pointer;color:var(--ink2);border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--ink);color:#fff}
+  .seg button:disabled{opacity:.4;cursor:not-allowed}
+  input[type=range]{width:200px;accent-color:var(--accent)}
+  .agebox{display:flex;align-items:center;gap:10px}
+  .agebox b{font-size:20px;min-width:62px;font-variant-numeric:tabular-nums}
+  .hint{font-size:12px;color:var(--ink3);margin-top:4px;min-height:16px}
+
+  /* .grid and .card: the white card that holds the main chart */
+  .grid{display:block}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h2{font-size:19px;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+  .card .sub{color:var(--ink2);font-size:13.5px;margin:0 0 12px}
+  /* .chips: the round buttons with the generations (<=1959, 1960s, ...) */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .chip{display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px 4px 8px;cursor:pointer;color:var(--ink2)}
+  .chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .chip.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f4ecfa}
+  .only{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);margin:2px 0 8px;cursor:pointer}
+  .only span{color:var(--ink3)} .only input{accent-color:var(--accent)}
+  /* The charts are SVGs drawn by JavaScript; .axis and .gridline style the axes and the guide lines */
+  svg{display:block;width:100%;overflow:visible}
+  svg text{font-family:inherit}
+  .axis text{font-size:11.5px;fill:var(--ink3)}
+  .gridline{stroke:var(--grid)}
+  .multi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .multi h3{font-size:13px;margin:0 0 2px;color:var(--ink2);font-weight:600}
+  /* #tip: the dark box that appears when hovering over a point (tooltip). JavaScript moves it */
+  #tip{position:fixed;pointer-events:none;background:#44546a;color:#fff;font-size:12.5px;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .08s;z-index:10;max-width:260px;line-height:1.4}
+  #tip b{font-weight:600}
+  .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  footer{margin-top:28px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px}
+  footer a{color:var(--accent-dark)}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+  /* ---- Tabs (switch between the main chart and the stacked chart) ---- */
+  .tabs{display:flex;gap:8px;margin:22px 0 4px;border-bottom:1px solid var(--line)}
+  .tabs button{font:inherit;font-size:15px;border:0;background:none;padding:10px 16px;cursor:pointer;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+  [hidden]{display:none !important}
+
+  /* ---- View 2: stacked chart (everything is prefixed with #view-first so it does not mix with view 1) ---- */
+  #view-first .row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin-bottom:10px}
+  #view-first label.k{display:block;font-size:11.5px;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+  #view-first .seg button.on{background:#f4ecfa;color:var(--ink);font-weight:600}
+  #view-first .hint{font-size:12.5px;color:var(--ink3);margin:0;min-height:0}
+  #firstChart{height:auto}
+  #firstChart .axis path,#firstChart .axis line{stroke:#e7dcf0}
+  #firstChart .area{cursor:pointer}
+  #firstChart .lab{cursor:pointer}
+  #tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+  #view-first .card{margin-top:18px}
