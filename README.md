@@ -10,14 +10,21 @@ In 2022-23 the Ministry of Health ran the first national survey of its kind in d
 topics that are hard or embarrassing to talk about (first sexual experience, condoms, abortion, sex education,
 attitudes toward sexual diversity) easy to explore, by comparing **generations** (birth cohorts).
 
-The interactive has two views (tabs):
+The interactive is a single page that is read from top to bottom, with two sections:
 
-1. **Generations over time**: pick an indicator, a sex, a region and a reference age, and compare how each
+1. **Start here**: five conversation starters (sex education, condom at the first time, first sex by age 18,
+   accepting a gay, lesbian or bisexual child, the right to end a pregnancy). Each one shows a question, what the
+   data says, a chart, a box to write an anonymous answer, and a wall of post-its with the answers. The answers
+   are saved in the browser of the computer where the page is open (no server). Add `?admin` to the page address
+   to delete answers or download a backup.
+2. **Learn more**: the full explorer. Pick an indicator, a sex, a region and a reference age, and compare how each
    generation (≤1959, 1960s, ... 2000s) answered. Milestones ("had first sex / first kiss / first period /
    first pregnancy by age X") are drawn as lines across ages; opinions and experiences as dots with 95 %
    confidence intervals. Hover for exact values, click a generation to highlight it.
-2. **How did the first time happen?**: stacked areas, by year of birth, of *with whom* (Q62) and *why* (Q63)
-   people had their first sexual intercourse. Hover for values, click a band to highlight it.
+   Below the explorer, **How did the first time happen?** shows stacked areas, by year of birth, of *with whom* (Q62)
+   and *why* (Q63) people had their first sexual intercourse. Hover for values, click a band to highlight it.
+
+To open it, double-click `app/index.html`.
 
 ![Generations over time](docs/screenshot-generations.png)
 
@@ -55,13 +62,13 @@ The interactive has two views (tabs):
   age and with memory (older people recall events from decades ago) and with who is still alive and living in urban Chile
   in 2023. This is a *generational* view, not a historical time series.
 - **The youngest generation is incomplete.** Respondents are 18+, so the 2000s generation only goes up to
-  age ~23. In tab 2, the last birth years only include people who already had sex, which may over-represent early
+  age ~23. In the last section, the last birth years only include people who already had sex, which may over-represent early
   starters.
 
 ## Repository structure
 
 ```
-app/                  the interactive (index.html, style.css, tab1_*.js and tab2_*.js = code and data for each tab, D3)
+app/                  the interactive (index.html, style.css, generations*.js and first_time*.js = code and data for each section, D3)
 data/                 raw survey (.rdata) and data/processed/ (indicators.csv, indicators_meta.csv)
 data_prep/            Python: build_indicators.py (estimation) and the two export scripts
 docs/                 screenshots used in this README

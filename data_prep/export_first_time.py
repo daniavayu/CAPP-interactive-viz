@@ -1,4 +1,4 @@
-"""Compute, by year of birth, how the first sexual intercourse was, and save it to app/tab2_first_time_data.js
+"""Compute, by year of birth, how the first sexual intercourse was, and save it to app/first_time_data.js
 (read by the "How did the first time happen?" tab).
 
 - p62: relationship with the first sexual partner.   - p63: main reason for the first sexual intercourse.
@@ -55,6 +55,6 @@ for var, spec in Q.items():
         r = [x for x in rows if x[0] == yr]
         if r: print(" ", r[0], flush=True)
 # Saved as a .js file defining a global variable, so the page works when opened straight from disk (no web server)
-OUT = ROOT / "app" / "tab2_first_time_data.js"
+OUT = ROOT / "app" / "first_time_data.js"
 OUT.write_text("window.FIRST_TIME_DATA = " + json.dumps(out, separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8")
 print("saved", OUT, flush=True)

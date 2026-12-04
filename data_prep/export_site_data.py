@@ -1,11 +1,11 @@
-"""Export the indicators in data/processed/ to app/tab1_generations_data.js, which the web app (app/tab1_generations.js) reads.
+"""Export the indicators in data/processed/ to app/generations_data.js, which the web app (app/generations.js) reads.
 
 Run it after build_indicators.py:  python3 data_prep/export_site_data.py
 It only needs the standard library. If you add an indicator in build_indicators.py, also add it to the
 EN dictionary below (English label and group).
 
 Output: a JavaScript file that defines `window.ENSSEX_DATA = {"ind": [{id, label, group, kind}, ...], "rows": [[ind, ref_age, generation, sex, region, pct, ci_low, ci_high, n], ...]}
-(see the comment at the top of app/tab1_generations.js for what each column means).
+(see the comment at the top of app/generations.js for what each column means).
 It is a .js file (not .json) on purpose: scripts can be loaded straight from disk, so the page works when opened
 by double-clicking it, without a local web server (browsers block `fetch` of local files).
 """
@@ -63,7 +63,7 @@ for r in d:
                  round(float(r["pct"]), 1), round(float(r["ic_inf"]), 1), round(float(r["ic_sup"]), 1), int(r["n"])])
 ind = [{"id": r["indicador"], "label": EN[r["indicador"]][0], "group": EN[r["indicador"]][1], "kind": r["kind"]} for r in m]
 
-out = root / "app" / "tab1_generations_data.js"
+out = root / "app" / "generations_data.js"
 payload = json.dumps({"ind": ind, "rows": rows}, separators=(",", ":"), ensure_ascii=False)
 out.write_text("window.ENSSEX_DATA = " + payload + ";\n", encoding="utf-8")
 print(len(rows), "rows ->", out, f"({out.stat().st_size // 1024} KB)")

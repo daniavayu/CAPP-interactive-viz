@@ -1,14 +1,14 @@
-(function () {   // wrapped in a function so this file's variables do not clash with tab1_generations.js
+(function () {   // wrapped in a function so this file's variables do not clash with generations.js
 
 /* ======================================================================
-   TAB 2: "How did the first time happen?"  (stacked area chart, built with D3)
+   SECTION 3: "How did the first time happen?"  (stacked area chart, built with D3)
 
    For each year of birth, it shows the % of people in each category of two questions:
      - Q62: relationship with the first sexual partner
      - Q63: main reason for the first sexual intercourse
    The colored bands add up to 100 %.
 
-   The data is in tab2_first_time_data.js (made by data_prep/export_first_time.py).
+   The data is in first_time_data.js (made by data_prep/export_first_time.py).
    It looks like this:
      { p62: { title: "...", cats: ["category 1", "category 2", ...], rows: [[year, n, %cat1, %cat2, ...], ...] },
        p63: { ... } }
@@ -20,7 +20,7 @@
 // 1. SETTINGS AND STATE
 // =====================================================================
 
-const QUESTIONS = window.FIRST_TIME_DATA;       // defined by tab2_first_time_data.js (loaded before this file)
+const QUESTIONS = window.FIRST_TIME_DATA;       // defined by first_time_data.js (loaded before this file)
 const questionKeys = Object.keys(QUESTIONS);    // ["p62", "p63"]
 
 const COLORS = ["#8878b7", "#e86ea2", "#5bb8c0", "#f2b84b", "#cbc4d6"];   // one color per category, in order
@@ -33,7 +33,7 @@ const margin = { left: 46, right: 230, top: 14, bottom: 36 };
 const chartWidth = WIDTH - margin.left - margin.right;
 const chartHeight = HEIGHT - margin.top - margin.bottom;
 
-// The state of this tab:
+// The state of this section:
 let currentKey = questionKeys[0];   // which question is shown ("p62" or "p63")
 let focus = null;                   // which band is highlighted (its position, or null = none)
 
@@ -88,7 +88,7 @@ const crossLine = svg.append("line")
   .attr("stroke-dasharray", "3 3")
   .attr("opacity", 0);
 
-// The same tooltip box used by tab 1
+// The same tooltip box used by generations.js
 const tooltip = d3.select("#tip");
 
 

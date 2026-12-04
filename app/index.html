@@ -13,56 +13,114 @@
   <h1>Let’s talk about the things that make us uncomfortable</h1>
   <p class="lede">Chile is a conservative country. Most of its people are Christian, and abortion is legal only under three circumstances. There has been a lot of progress, but there is still a long road ahead. A good place to start: in 2022-23 the Ministry of Health ran a groundbreaking national survey on health, sexuality and gender, and for the first time in decades we have the data to start <b>talking</b>. <span class="yr">ENSSEX 2022-23</span></p>
 </div></div>
+
+<!-- ===== MENU: links to the three sections of this page (it stays at the top while scrolling) ===== -->
+<nav class="tabs" id="nav">
+  <div class="nav-in">
+    <a href="#start">Start here</a>
+    <a href="#learn">Learn more</a>
+  </div>
+</nav>
+
 <div class="wrap">
 
-  <!-- ===== TABS: each button shows one view (see the "tabs" section at the end of tab1_generations.js) ===== -->
-  <nav class="tabs" id="tabs">
-    <button class="on" data-view="main">Generations over time</button>
-    <button data-view="first">How did the first time happen?</button>
-  </nav>
+  <!-- =====================================================================
+       SECTION 1: START HERE
+       The page is read from top to bottom: pick a question, read what the data says,
+       look at the chart, write your own answer, and read the answers of other people (the wall).
+       Everything with an id is filled in by generations.js.
+       ===================================================================== -->
+  <section id="start" class="section">
+    <h2 class="section-title">Start here</h2>
+    <p class="section-intro">Pick a question. First see what the data says, then add your own answer to the wall.</p>
 
-  <!-- ===== TAB 1: main chart ===== -->
-  <div id="view-main">
-  <!-- ===== CONTROLS =====
-       The <select> elements and buttons are empty on purpose: JavaScript fills them in buildControls()
-       (so the list of indicators comes from the data and is never typed by hand). -->
-  <div class="controls">
-    <div class="ctl"><label for="ind">Indicator</label><select id="ind"></select></div>
-    <div class="ctl"><label>Sex at birth</label>
-      <div class="seg" id="sexSeg"></div><div class="hint" id="sexHint"></div></div>
-    <div class="ctl"><label for="reg">Region</label><select id="reg" style="min-width:170px"></select></div>
-    <div class="ctl" id="ageCtl"><label for="age">Reference age</label>
-      <div class="agebox"><input type="range" id="age"><b id="ageVal"></b></div></div>
-  </div>
+    <!-- The buttons are created by JavaScript from the STORIES list -->
+    <div id="storyButtons"></div>
 
-  <!-- ===== MAIN CHART =====
-       Each element with an id (mainTitle, mainSub, chips, mainChart...) is a "slot" that JavaScript fills in render().
-       #mainChart is where the SVG is drawn. -->
-  <div class="grid">
-    <div class="card" id="mainCard">
-      <h2 id="mainTitle"></h2>
-      <p class="sub" id="mainSub"></p>
-      <div class="chips" id="chips"></div>
-      <label class="only"><input type="checkbox" id="only"> Show only the selected generations <span>(pick up to two)</span></label>
-      <div id="legend"></div>
-      <div id="mainChart"></div>
-    </div>
-  </div>
-  </div>
+    <div class="card story" id="story">
+      <!-- 1. The question -->
+      <p class="step">The question</p>
+      <h3 class="story-question" id="storyQuestion"></h3>
 
-  <!-- ===== TAB 2: "How did the first time happen?" (stacked area chart built with D3) =====
-       The elements with an id starting with "first" are filled by tab2_first_time.js. -->
-  <div id="view-first" hidden>
-    <section class="card">
-      <h2 id="firstTitle"></h2>
-      <p class="sub">Each colored band is the share of people (among those who have had sex) in that category, for people born around each year. Hover to read the values, and click a band or a label to highlight it.</p>
-      <div class="row">
-        <div><label class="k">Question</label><div class="seg" id="firstSeg"></div></div>
-        <div class="hint" id="firstHint"></div>
+      <!-- 2. What the data says: a sentence and the chart -->
+      <p class="step">What the data says</p>
+      <div class="story-card" id="storyText"></div>
+      <h4 class="story-chart-title" id="storyChartTitle"></h4>
+      <p class="sub" id="storyChartSub"></p>
+      <div id="storyLegend"></div>
+      <div id="storyChart"></div>
+
+      <!-- 3. Your turn: write an answer. 4. The wall with all the answers.
+           The answers are saved in this browser (localStorage), see section 3c in generations.js. -->
+      <p class="step">Your turn</p>
+      <p class="sub">Anonymous. Please do not write names or personal details. Everyone near this screen can read the wall.</p>
+      <textarea id="wallText" maxlength="200" rows="3" placeholder="Write your answer here..."></textarea>
+      <div class="wall-row">
+        <span id="wallCount">0 / 200</span>
+        <button id="wallPost" class="wall-btn">Post my answer</button>
       </div>
-      <svg id="firstChart" viewBox="0 0 1000 440" role="img" aria-label="Stacked area chart of categories by year of birth"></svg>
-    </section>
-  </div>
+      <!-- Only visible when the page address ends in ?admin -->
+      <div class="wall-admin" id="wallAdmin" hidden>
+        <button id="wallExport" class="wall-btn secondary">Download backup</button>
+        <button id="wallClear" class="wall-btn secondary">Delete all answers</button>
+      </div>
+      <p class="step">The wall</p>
+      <div class="notes" id="wallNotes"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: LEARN MORE
+       The full explorer: any indicator, by sex and region.
+       The <select> elements and buttons are empty on purpose: JavaScript fills them in buildControls()
+       (so the list of indicators comes from the data and is never typed by hand).
+       ===================================================================== -->
+  <section id="learn" class="section">
+    <h2 class="section-title">Learn more</h2>
+    <p class="section-intro">There is much more in the data. Explore any of the questions, or see how the first time happened.</p>
+
+    <h3 class="subsection-title">Compare generations on any question</h3>
+    <p class="subsection-intro">Choose a question and compare generations, women and men, and regions.</p>
+
+    <div class="controls">
+      <div class="ctl"><label for="ind">Indicator</label><select id="ind"></select></div>
+      <div class="ctl"><label>Sex at birth</label>
+        <div class="seg" id="sexSeg"></div><div class="hint" id="sexHint"></div></div>
+      <div class="ctl"><label for="reg">Region</label><select id="reg" style="min-width:170px"></select></div>
+      <div class="ctl" id="ageCtl"><label for="age">Reference age</label>
+        <div class="agebox"><input type="range" id="age"><b id="ageVal"></b></div></div>
+    </div>
+
+    <!-- Each element with an id (mainTitle, mainSub, chips, mainChart...) is a "slot" that JavaScript fills in renderExplorer().
+         #mainChart is where the SVG is drawn. -->
+    <div class="grid">
+      <div class="card" id="mainCard">
+        <h2 id="mainTitle"></h2>
+        <p class="sub" id="mainSub"></p>
+        <div class="chips" id="chips"></div>
+        <label class="only"><input type="checkbox" id="only"> Show only the selected generations <span>(pick up to two)</span></label>
+        <div id="legend"></div>
+        <div id="mainChart"></div>
+      </div>
+    </div>
+    <!-- =====================================================================
+         HOW DID THE FIRST TIME HAPPEN? (stacked area chart built with D3), also part of "Learn more"
+         The elements with an id starting with "first" are filled by first_time.js.
+         ===================================================================== -->
+    <div id="first" class="subsection">
+      <h3 class="subsection-title">How did the first time happen?</h3>
+      <p class="subsection-intro">With whom, and why? Here is how it looks for people born in each year.</p>
+      <div class="card">
+        <h3 id="firstTitle"></h3>
+        <p class="sub">Each colored band is the share of people (among those who have had sex) in that category, for people born around each year. Hover to read the values, and click a band or a label to highlight it.</p>
+        <div class="row">
+          <div><label class="k">Question</label><div class="seg" id="firstSeg"></div></div>
+          <div class="hint" id="firstHint"></div>
+        </div>
+        <svg id="firstChart" viewBox="0 0 1000 440" role="img" aria-label="Stacked area chart of categories by year of birth"></svg>
+      </div>
+    </div>
+  </section>
 
   <!-- Source and method (static text) -->
   <footer>
@@ -70,14 +128,14 @@
     <b>Method.</b> Percentages weighted with the survey expansion factor <code>w_personas_cal</code>; error bars = 95 % confidence interval using the complex survey design (strata and clusters). Generation is computed as 2023 minus age, so it can be off by one year. Groups with fewer than 30 cases are flagged as unreliable. Question numbers in parentheses (Q) refer to the ENSSEX codebook.
   </footer>
 </div>
-<!-- Tooltip container; its content and position are set by showTip() (tab 1) and tab2_first_time.js (tab 2) -->
+<!-- Tooltip container; its content and position are set by showTip() (generations.js) and first_time.js -->
 <div id="tip"></div>
 
 <!-- Scripts are plain (non-module) files, so this page works when opened straight from disk. Order matters. -->
 <script src="d3.v7.min.js"></script>
-<script src="tab1_generations_data.js"></script>
-<script src="tab2_first_time_data.js"></script>
-<script src="tab1_generations.js"></script>
-<script src="tab2_first_time.js"></script>
+<script src="generations_data.js"></script>
+<script src="first_time_data.js"></script>
+<script src="generations.js"></script>
+<script src="first_time.js"></script>
 </body>
 </html>

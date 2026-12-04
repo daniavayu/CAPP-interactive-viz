@@ -65,10 +65,6 @@
   .legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 
-  /* ---- Tabs (switch between the main chart and the stacked chart) ---- */
-  .tabs{display:flex;gap:8px;margin:22px 0 4px;border-bottom:1px solid var(--line)}
-  .tabs button{font:inherit;font-size:15px;border:0;background:none;padding:10px 16px;cursor:pointer;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px}
-  .tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
   [hidden]{display:none !important}
 
   /* ---- View 2: stacked chart (everything is prefixed with #view-first so it does not mix with view 1) ---- */
@@ -82,3 +78,49 @@
   #firstChart .lab{cursor:pointer}
   #tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
   #view-first .card{margin-top:18px}
+
+  /* ---- Stories ("Start here"): buttons that set up the chart, and the card with the sentence and the question ---- */
+  #storyButtons{display:flex;flex-wrap:wrap;gap:10px 22px}
+  .act{display:flex;flex-direction:column;gap:6px}
+  .act-name{font-size:11.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+  .act-buttons{display:flex;flex-wrap:wrap;gap:8px}
+  .story-btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink2);text-align:left}
+  .story-btn:hover{border-color:var(--accent)}
+  .story-btn.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:#f4ecfa}
+  .story-card{margin:0 0 12px;padding:10px 14px;background:#fbf3ff;border-left:4px solid var(--pink);border-radius:8px;font-size:14px}
+  .story-card p{margin:0}
+  .story-card .story-q{margin-top:6px;color:var(--accent-dark);font-weight:600}
+
+  /* ---- Wall of post-its ---- */
+  .wall-row{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px;font-size:12.5px;color:var(--ink3)}
+  .wall-btn{font:inherit;font-size:14px;border:0;background:var(--accent-dark);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}
+  .wall-btn.secondary{background:#fff;color:var(--ink2);border:1px solid var(--line);padding:5px 12px;font-size:13px}
+  .wall-admin{display:flex;gap:8px;margin:6px 0}
+  .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:14px}
+  .note{position:relative;min-height:96px;padding:14px 14px 12px;border-radius:4px;box-shadow:0 2px 6px rgba(68,84,106,.22);font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:16px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+  .note button{position:absolute;top:2px;right:4px;border:0;background:none;font-size:16px;cursor:pointer;color:var(--ink2)}
+  .notes-empty{grid-column:1/-1;color:var(--ink3);font-size:13.5px}
+
+  /* ---- Menu with the links to the sections (it stays at the top while scrolling) ---- */
+  html{scroll-behavior:smooth}
+  .tabs{position:sticky;top:0;z-index:20;background:rgba(252,248,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap}
+  .tabs a{font-size:15px;padding:12px 16px;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  .section{scroll-margin-top:56px;padding-top:30px}
+  .section-title{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+  .section-intro{margin:0 0 16px;color:var(--ink2);font-size:15px}
+
+  /* ---- Start here: one card that reads from top to bottom ---- */
+  .story{margin-top:14px}
+  .step{margin:22px 0 6px;font-size:11.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+  .story .step:first-child{margin-top:0}
+  .story-question{font-size:22px;line-height:1.3;margin:0;letter-spacing:-.01em;color:var(--accent-dark)}
+  .story-chart-title{font-size:15px;margin:4px 0 2px}
+  .story textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+
+  /* ---- Sub-sections inside "Learn more" ---- */
+  .subsection{margin-top:38px}
+  .subsection-title{font-size:20px;letter-spacing:-.01em;margin:0 0 2px}
+  .subsection-intro{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
+  #learn > .subsection-title{margin-top:18px}
