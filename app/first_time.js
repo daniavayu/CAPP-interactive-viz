@@ -73,7 +73,7 @@ svg.append("text")
   .attr("text-anchor", "middle")
   .attr("font-size", 11.5)
   .attr("fill", "#8a93a3")
-  .text("Year of birth (approx. = 2023 − age)");
+  .text("Year of birth");
 
 // Two drawing layers. The order matters: the areas go below the labels.
 const areasLayer = svg.append("g");

@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "20241205_enssex_data.rdata"
 OUT = ROOT / "data" / "processed"
 
-SURVEY_YEAR = 2023  # fieldwork Aug-Dec 2023; birth year ~ 2023 - age (+-1)
+# Fieldwork was Aug-Dec 2022 (see the interview date `fecha`). The survey gives each person's exact year of birth
+# (`fecha_nacimiento_ano`), which is used for the generations, so no approximation like "year - age" is needed.
 COHORTS = ["≤1959", "1960s", "1970s", "1980s", "1990s", "2000s"]
 COHORT_EDGES = [1800, 1959, 1969, 1979, 1989, 1999, 2010]
 MIN_N = 30  # below this number of respondents, rows are flagged `n_bajo` ("low n")
@@ -37,7 +38,7 @@ REGIONS = {
 # --------------------------------------------------------------------------- data
 def load() -> pd.DataFrame:
     df = pyreadr.read_r(SRC)["enssex4"].reset_index(drop=True)
-    df["birth_year"] = SURVEY_YEAR - df["edad"]
+    df["birth_year"] = df["fecha_nacimiento_ano"].astype(int)   # exact year of birth, given by the survey
     df["cohorte"] = pd.cut(df["birth_year"], COHORT_EDGES, labels=COHORTS).astype(str)
     df["sexo"] = df["p1"].map({1: "Hombre", 2: "Mujer"})  # sex assigned at birth
     return df

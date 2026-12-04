@@ -98,7 +98,8 @@
   .wall-admin{display:flex;gap:8px;margin:6px 0}
   .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:14px}
   .note{position:relative;min-height:96px;padding:14px 14px 12px;border-radius:4px;box-shadow:0 2px 6px rgba(68,84,106,.22);font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:16px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
-  .note button{position:absolute;top:2px;right:4px;border:0;background:none;font-size:16px;cursor:pointer;color:var(--ink2)}
+  .note button{position:absolute;top:0;right:2px;border:0;background:none;font-size:20px;line-height:1;padding:2px 6px;cursor:pointer;color:var(--ink2);opacity:.6}
+  .note button:hover{opacity:1;color:#b3261e}
   .notes-empty{grid-column:1/-1;color:var(--ink3);font-size:13.5px}
 
   /* ---- Menu with the links to the sections (it stays at the top while scrolling) ---- */

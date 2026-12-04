@@ -1,5 +1,5 @@
 """Compute, by year of birth, how the first sexual intercourse was, and save it to app/first_time_data.js
-(read by the "How did the first time happen?" tab).
+(read by the "How did the first time happen?" chart).
 
 - p62: relationship with the first sexual partner.   - p63: main reason for the first sexual intercourse.
 Each point pools the people born within a +-2 year window (to stabilise the estimates), among people who have had
@@ -16,7 +16,7 @@ import build_indicators as b
 
 df = b.load()
 w = df["w_personas_cal"].to_numpy(float)             # survey expansion factor
-by = (b.SURVEY_YEAR - df["edad"]).to_numpy()          # approximate birth year (can be off by one)
+by = df["birth_year"].to_numpy()                      # exact year of birth (from the survey)
 fs = b.had_first_sex(df).to_numpy()                   # people with a usable first-sex record
 
 # Each question maps response codes (from the ENSSEX codebook) to the categories shown in the chart.

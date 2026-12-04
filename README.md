@@ -46,23 +46,31 @@ To open it, double-click `app/index.html`.
   describes the population, not only the sample. Standard errors use the complex survey design (strata
   `varstrat`, clusters `varunit`, Taylor linearisation, single-PSU strata treated as certainty units, subpopulation
   estimation). Confidence intervals are `estimate ± 1.96 SE`, clipped to 0-100.
-  Independent check: delete-one-PSU jackknife standard errors for 10 estimates match the code to within 0.01 percentage points.
-- **Generations**: birth year is approximated as `2023 - age`, so it can be off by one year. Decades of birth:
+  Independent checks: (1) all national estimates (1,087) and a random sample of 500 regional ones were recomputed
+  with R's `survey` package (strata `varstrat`, clusters `varunit`, weight `w_personas_cal`) and match the Python
+  results to within 0.005 percentage points, with identical sample sizes; (2) with the Ministry's convention
+  (NS/NR in the denominator) the same data reproduce the Ministry's published figures exactly: 62.3 % (men) and 65.8 %
+  (women) aged 18-29 who used a contraceptive method at first sex (Ministry of Health, *Primeros resultados*, October 2023),
+  and 80.8 % agreement that homosexuality is as valid as any other way of living sexuality and 44.7 % rating school sex
+  education as bad or very bad (headline figures of the Ministry's results, as reported in the press).
+- **Generations**: decade of birth, using the exact year of birth reported in the survey (`fecha_nacimiento_ano`). Fieldwork was August to December 2022 (the interview date `fecha` in the data; the user manual's table says 2023, which contradicts the data and the Ministry's own presentation of results in October 2023). Decades of birth:
   ≤1959, 1960s, 1970s, 1980s, 1990s, 2000s.
 - **Age milestones** ("by age X"): the base is people who have *completed* age X (aged X+1 or more), because
   someone aged exactly X may still live the event during that year. People who never had the event count as "no"
   (e.g. never had sex, never kissed, women never pregnant).
+- **"Don't know" and "no answer"** (NS/NR) are excluded from each percentage. The Ministry's published tables keep them in the denominator, so the figures here can be 1-4 points higher (for example, agreement with "homosexuality is as valid a way of living sexuality as any other" is 84.4 % without NS/NR and 80.8 % with them, which is the official figure). For the question about accepting a child who is gay, lesbian or bisexual, "don't know how I would react" is kept in the base.
+- **First kiss, code 88**: the codebook gives no label for the special codes of Q45. Code 88 is interpreted as "has never kissed" (counted as not yet), which is an inference from the data; the Ministry's own derived variable (`edad_primer_beso`) sets it to missing.
 - **Small groups**: groups with fewer than 30 respondents are not drawn in the main chart (flagged
   "unreliable" in tooltips).
 - **Coding decisions** are documented next to the code in `data_prep/build_indicators.py`.
 
 ## Limitations (read before interpreting)
 
-- **One survey, one moment (2023).** Differences between generations mix real generational change with
+- **One survey, one moment (2022).** Differences between generations mix real generational change with
   age and with memory (older people recall events from decades ago) and with who is still alive and living in urban Chile
-  in 2023. This is a *generational* view, not a historical time series.
+  in 2022. This is a *generational* view, not a historical time series.
 - **The youngest generation is incomplete.** Respondents are 18+, so the 2000s generation only goes up to
-  age ~23. In the last section, the last birth years only include people who already had sex, which may over-represent early
+  age ~22. In the last section, the last birth years only include people who already had sex, which may over-represent early
   starters.
 
 ## Repository structure

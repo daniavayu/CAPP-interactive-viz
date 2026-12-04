@@ -1004,7 +1004,7 @@ const WALL_KEY = "enssex_wall";
 const NOTE_COLORS = ["#fff3b0", "#ffd6e8", "#d4eef0", "#e8defa", "#ffe3c2"];   // yellow, pink, teal, lilac, orange
 const NOTE_TILTS = [-2, 1.5, -1, 2, 0.5];                                      // small rotations (degrees)
 
-// If the page address ends in ?admin, the wall also shows the buttons to delete answers and download a backup
+// If the page address ends in ?admin, the wall also shows the buttons to download a backup and delete all the answers
 const ADMIN = location.search.indexOf("admin") !== -1;
 
 // Reads all the saved answers (a list of {id, story, text, color, time})
@@ -1062,13 +1062,12 @@ function renderWall() {
     note.style.transform = "rotate(" + NOTE_TILTS[notes[i].color] + "deg)";
     // textContent (and not innerHTML) so that what people type is never run as code
     note.textContent = notes[i].text;
-    if (ADMIN) {
-      const remove = document.createElement("button");
-      remove.textContent = "×";
-      remove.title = "Delete this answer";
-      remove.dataset.id = notes[i].id;
-      note.appendChild(remove);
-    }
+    // Every post-it has an × button to delete it
+    const remove = document.createElement("button");
+    remove.textContent = "×";
+    remove.title = "Delete this answer";
+    remove.dataset.id = notes[i].id;
+    note.appendChild(remove);
     container.appendChild(note);
   }
 }
@@ -1101,10 +1100,13 @@ function buildWall() {
     $("wallCount").textContent = $("wallText").value.length + " / 200";
   };
 
-  // Delete one answer (these buttons exist only in ?admin mode)
+  // Delete one answer (the × button of a post-it). We ask first, in case it was a mis-click.
   $("wallNotes").onclick = function (event) {
     const button = event.target.closest("button");
     if (!button) {
+      return;
+    }
+    if (!confirm("Delete this answer?")) {
       return;
     }
     const notes = loadNotes();
