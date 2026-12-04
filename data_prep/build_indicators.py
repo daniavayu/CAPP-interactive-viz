@@ -27,14 +27,6 @@ COHORTS = ["≤1959", "1960s", "1970s", "1980s", "1990s", "2000s"]
 COHORT_EDGES = [1800, 1959, 1969, 1979, 1989, 1999, 2010]
 MIN_N = 30  # below this number of respondents, rows are flagged `n_bajo` ("low n")
 
-REGIONS = {
-    1: "Tarapacá", 2: "Antofagasta", 3: "Atacama", 4: "Coquimbo", 5: "Valparaíso",
-    6: "O'Higgins", 7: "Maule", 8: "Biobío", 9: "La Araucanía", 10: "Los Lagos",
-    11: "Aysén", 12: "Magallanes", 13: "Metropolitana", 14: "Los Ríos",
-    15: "Arica y Parinacota", 16: "Ñuble",
-}
-
-
 # --------------------------------------------------------------------------- data
 def load() -> pd.DataFrame:
     df = pyreadr.read_r(SRC)["enssex4"].reset_index(drop=True)
@@ -145,7 +137,7 @@ def build_specs(df: pd.DataFrame):
     mujer = (df["sexo"] == "Mujer").to_numpy()
     sin_emb = mujer & ((df["p158"] == 2) | (df["p46_rec"] == 2)).to_numpy()
     con_emb = mujer & (df["p158"] == 1).to_numpy() & df["p167"].between(10, 50).to_numpy()
-    for a in range(14, 31):
+    for a in range(14, 46):
         y = np.full(len(df), nan)
         y[sin_emb] = 0
         y[con_emb] = (df.loc[con_emb, "p167"] <= a).astype(float)
@@ -231,10 +223,8 @@ def main():
 
     coh = df["cohorte"].to_numpy()
     sex = df["sexo"].to_numpy()
-    reg = df["region"].to_numpy()
     cohort_opts = [("Todas", np.ones(len(df), bool))] + [(c, coh == c) for c in COHORTS]
     sex_opts = [("Total", np.ones(len(df), bool)), ("Hombre", sex == "Hombre"), ("Mujer", sex == "Mujer")]
-    reg_opts = [(0, "Todas", np.ones(len(df), bool))] + [(k, v, reg == k) for k, v in REGIONS.items()]
 
     rows = []
     for sp in specs:
@@ -243,16 +233,13 @@ def main():
             for sname, sm in sex_opts:
                 if sp["sexo_only"] and sname not in (sp["sexo_only"],):
                     continue
-                for rcode, rname, rm in reg_opts:
-                    dom = valid & cm & sm & rm
-                    n = int(dom.sum())
-                    if n == 0:
-                        continue
-                    p, se = design.share(sp["y"], dom)
-                    rows.append((sp["id"], sp["edad_ref"], cname, sname, rcode, rname,
-                                 100 * p, 100 * se, n))
-    out = pd.DataFrame(rows, columns=["indicador", "edad_ref", "cohorte", "sexo", "region_cod",
-                                      "region", "pct", "se", "n"])
+                dom = valid & cm & sm
+                n = int(dom.sum())
+                if n == 0:
+                    continue
+                p, se = design.share(sp["y"], dom)
+                rows.append((sp["id"], sp["edad_ref"], cname, sname, 100 * p, 100 * se, n))
+    out = pd.DataFrame(rows, columns=["indicador", "edad_ref", "cohorte", "sexo", "pct", "se", "n"])
     out["ic_inf"] = (out["pct"] - 1.96 * out["se"]).clip(lower=0)
     out["ic_sup"] = (out["pct"] + 1.96 * out["se"]).clip(upper=100)
     out["n_bajo"] = out["n"] < MIN_N

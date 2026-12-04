@@ -11,7 +11,7 @@
 <div class="hero"><div class="in">
   <div class="dots"><i style="background:#85cdd4"></i><i style="background:#a2d4cd"></i><i style="background:#fecb5b"></i><i style="background:#fed378"></i><i style="background:#be80b7"></i><i style="background:#d3a9cf"></i><i style="background:#8878b7"></i><i style="background:#aca1ce"></i><i style="background:#63c9ee"></i><i style="background:#a1dbf5"></i></div>
   <h1>Let’s talk about the things that make us uncomfortable</h1>
-  <p class="lede">Chile is a conservative country. Most of its people are Christian, and abortion is legal only under three circumstances. There has been a lot of progress, but there is still a long road ahead. A good place to start: in 2022-23 the Ministry of Health ran a groundbreaking national survey on health, sexuality and gender, and for the first time in decades we have the data to start <b>talking</b>. <span class="yr">ENSSEX 2022-23</span></p>
+  <p class="lede">Chile is a conservative country. Many topics are taboo, and it is hard to put some of them on the table. I love data and visualization, and I thought this was the perfect chance to <b>start talking</b> about the things that are hard for us to talk about. This survey, run by the Ministry of Health in 2022-23, is the first of its kind in Chile since 1998, so it gave me data we have rarely had. That is why I decided to start here. <span class="yr">ENSSEX 2022-23</span></p>
 </div></div>
 
 <!-- ===== MENU: links to the three sections of this page (it stays at the top while scrolling) ===== -->
@@ -71,7 +71,7 @@
 
   <!-- =====================================================================
        SECTION 2: LEARN MORE
-       The full explorer: any indicator, by sex and region.
+       The full explorer: any indicator, by sex.
        The <select> elements and buttons are empty on purpose: JavaScript fills them in buildControls()
        (so the list of indicators comes from the data and is never typed by hand).
        ===================================================================== -->
@@ -80,13 +80,12 @@
     <p class="section-intro">There is much more in the data. Explore any of the questions, or see how the first time happened.</p>
 
     <h3 class="subsection-title">Compare generations on any question</h3>
-    <p class="subsection-intro">Choose a question and compare generations, women and men, and regions.</p>
+    <p class="subsection-intro">Choose a question and compare generations, and women and men.</p>
 
     <div class="controls">
       <div class="ctl"><label for="ind">Indicator</label><select id="ind"></select></div>
       <div class="ctl"><label>Sex at birth</label>
         <div class="seg" id="sexSeg"></div><div class="hint" id="sexHint"></div></div>
-      <div class="ctl"><label for="reg">Region</label><select id="reg" style="min-width:170px"></select></div>
       <div class="ctl" id="ageCtl"><label for="age">Reference age</label>
         <div class="agebox"><input type="range" id="age"><b id="ageVal"></b></div></div>
     </div>

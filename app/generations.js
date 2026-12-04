@@ -19,30 +19,21 @@
 // =====================================================================
 
 // IND  = list of indicators (the questions we can show)
-// DATA = one row per estimate. Each row is a list of 9 numbers:
+// DATA = one row per estimate. Each row is a list of 8 numbers:
 //   row[0] = indicator (its position in the IND list: 0, 1, 2...)
 //   row[1] = reference age (only for the "hito" milestones, 0 otherwise)
 //   row[2] = generation (0 = all, 1 = born up to 1959, 2 = 1960s, ... 6 = 2000s)
 //   row[3] = sex (0 = total, 1 = men, 2 = women)
-//   row[4] = region (0 = all urban Chile, 1-16 = region code, see REGIONS)
-//   row[5] = percent
-//   row[6] = lower end of the 95 % confidence interval
-//   row[7] = upper end of the 95 % confidence interval
-//   row[8] = n = number of people surveyed behind the estimate
+//   row[4] = percent
+//   row[5] = lower end of the 95 % confidence interval
+//   row[6] = upper end of the 95 % confidence interval
+//   row[7] = n = number of people surveyed behind the estimate
 // Each indicator has a "kind":
 //   "hito"        = milestone: % who had done something by a given age
 //   "primera_vez" = how the first sexual intercourse was
 //   "actitud"     = opinions and experiences
 const IND = window.ENSSEX_DATA.ind;
 const DATA = window.ENSSEX_DATA.rows;
-
-// Names of the regions (the number is the region code used in the data)
-const REGIONS = {
-  1: "Tarapacá", 2: "Antofagasta", 3: "Atacama", 4: "Coquimbo", 5: "Valparaíso",
-  6: "O'Higgins", 7: "Maule", 8: "Biobío", 9: "La Araucanía", 10: "Los Lagos",
-  11: "Aysén", 12: "Magallanes", 13: "Metropolitana", 14: "Los Ríos",
-  15: "Arica y Parinacota", 16: "Ñuble"
-};
 
 // Generation names (position 0 is not used) and their colors
 const GENERATION_NAMES = ["All", "≤1959", "1960s", "1970s", "1980s", "1990s", "2000s"];
@@ -68,9 +59,9 @@ for (let i = 0; i < IND.length; i++) {
   IND[i].i = i;
 }
 
-// A "key" is a piece of text that identifies one estimate, for example "hito_primera_relacion|18|5|0|0"
-function makeKey(indicatorId, age, generation, sex, region) {
-  return indicatorId + "|" + age + "|" + generation + "|" + sex + "|" + region;
+// A "key" is a piece of text that identifies one estimate, for example "hito_primera_relacion|18|5|0"
+function makeKey(indicatorId, age, generation, sex) {
+  return indicatorId + "|" + age + "|" + generation + "|" + sex;
 }
 
 // lookup = a dictionary: key -> {pct, lo, hi, n}
@@ -84,8 +75,8 @@ for (let i = 0; i < DATA.length; i++) {
   const age = row[1];
   const indicatorId = IND[indicatorPosition].id;
 
-  const key = makeKey(indicatorId, age, row[2], row[3], row[4]);
-  lookup.set(key, { pct: row[5], lo: row[6], hi: row[7], n: row[8] });
+  const key = makeKey(indicatorId, age, row[2], row[3]);
+  lookup.set(key, { pct: row[4], lo: row[5], hi: row[6], n: row[7] });
 
   if (age !== 0) {
     if (agesByIndicator[indicatorPosition] === undefined) {
@@ -101,8 +92,8 @@ for (const position in agesByIndicator) {
 }
 
 // getEstimate(...) returns {pct, lo, hi, n}, or undefined if that estimate does not exist
-function getEstimate(indicatorId, age, generation, sex, region) {
-  return lookup.get(makeKey(indicatorId, age || 0, generation, sex, region));
+function getEstimate(indicatorId, age, generation, sex) {
+  return lookup.get(makeKey(indicatorId, age || 0, generation, sex));
 }
 
 
@@ -113,13 +104,12 @@ function getEstimate(indicatorId, age, generation, sex, region) {
 // A "state" says what a chart shows. Every chart has its own state:
 //   ind     = selected indicator (position in IND)
 //   sex     = 0 = total, 1 = men, 2 = women
-//   reg     = region (0 = all Chile)
 //   age     = reference age (only used by "hito" indicators)
 //   compare = true when men and women are shown side by side
 //   sel     = the (up to two) highlighted generations
 //   only    = true = draw only the highlighted generations
 function newState() {
-  return { ind: 0, sex: 0, reg: 0, age: 18, compare: false, sel: [5, 6], only: false };
+  return { ind: 0, sex: 0, age: 18, compare: false, sel: [5, 6], only: false };
 }
 
 // A "view" says where and how a chart is drawn:
@@ -401,7 +391,7 @@ function drawMilestoneChart(host, view, sex) {
     // points = one point per age, skipping the ones with fewer than MIN_N people
     const points = [];
     for (let i = 0; i < ages.length; i++) {
-      const estimate = getEstimate(currentIndicator(st).id, ages[i], generation, sex, st.reg);
+      const estimate = getEstimate(currentIndicator(st).id, ages[i], generation, sex);
       if (estimate && estimate.n >= MIN_N) {
         points.push({ age: ages[i], estimate: estimate });
       }
@@ -470,7 +460,7 @@ function drawMilestoneChart(host, view, sex) {
     strip.onmousemove = function (event) {
       let html = "<b>At age " + age + "</b>";
       for (let generation = 1; generation <= 6; generation++) {
-        const estimate = getEstimate(currentIndicator(st).id, age, generation, sex, st.reg);
+        const estimate = getEstimate(currentIndicator(st).id, age, generation, sex);
         if (estimate && estimate.n >= MIN_N) {
           html += '<br><span class="sw" style="background:' + GENERATION_COLORS[generation] + '"></span>';
           html += GENERATION_NAMES[generation] + ": <b>" + oneDecimal(estimate.pct) + " %</b>";
@@ -581,7 +571,7 @@ function drawDotChart(host, view) {
     // points = one point per generation (skipping n < MIN_N and, if requested, the non-highlighted generations)
     const points = [];
     for (let generation = 1; generation <= 6; generation++) {
-      const estimate = getEstimate(currentIndicator(st).id, 0, generation, sex, st.reg);
+      const estimate = getEstimate(currentIndicator(st).id, 0, generation, sex);
       const reliable = estimate && estimate.n >= MIN_N;
       const wanted = !st.only || isSelected(st, generation);
       if (reliable && wanted) {
@@ -678,13 +668,6 @@ function buildControls() {
   $("ind").innerHTML = indicatorHtml;
   $("ind").value = st.ind;
 
-  // Region menu
-  let regionHtml = '<option value="0">All urban Chile</option>';
-  for (const code in REGIONS) {
-    regionHtml += '<option value="' + code + '">' + REGIONS[code] + "</option>";
-  }
-  $("reg").innerHTML = regionHtml;
-
   // Sex buttons: Total, Men, Women, Compare (the number is data-i)
   const sexButtons = ["Total", "Men", "Women", "Compare"];
   let sexHtml = "";
@@ -704,11 +687,6 @@ function buildControls() {
   $("ind").onchange = function (event) {
     st.ind = Number(event.target.value);
     fixAgeRange();
-    renderExplorer();
-  };
-
-  $("reg").onchange = function (event) {
-    st.reg = Number(event.target.value);
     renderExplorer();
   };
 
@@ -747,7 +725,7 @@ function buildControls() {
 }
 
 // Sets the age slider range for the selected indicator
-// (for example, first pregnancy goes from 14 to 30 years).
+// (for example, first pregnancy goes from 14 to 45 years).
 function fixAgeRange() {
   const st = explorerState;
   if (!isMilestone(st)) {
@@ -767,14 +745,12 @@ function fixAgeRange() {
   }
 }
 
-// Makes the controls on the screen match the explorer state. It also applies two rules:
+// Makes the controls on the screen match the explorer state. It also applies one rule:
 //  - women-only indicators: sex is fixed to "Women" and the sex buttons are disabled
-//  - when a region is selected: only the total is shown (too few cases to split further)
 // The age slider is hidden when the indicator is not a milestone.
 function syncControls() {
   const st = explorerState;
   const womenOnly = WOMEN_ONLY.includes(currentIndicator(st).id);
-  const regionSelected = st.reg !== 0;
 
   $("ageCtl").style.display = isMilestone(st) ? "" : "none";
   $("ageVal").textContent = st.age + " years";
@@ -785,10 +761,6 @@ function syncControls() {
     st.sex = 2;
     st.compare = false;
     hint = "Asked of women only";
-  } else if (regionSelected) {
-    st.sex = 0;
-    st.compare = false;
-    hint = "Regional view shows Total only";
   }
   $("sexHint").textContent = hint;
 
@@ -797,11 +769,7 @@ function syncControls() {
   for (let i = 0; i < sexButtons.length; i++) {
     const isActive = st.compare ? (i === 3) : (i === st.sex);
     sexButtons[i].classList.toggle("on", isActive);
-    if (womenOnly) {
-      sexButtons[i].disabled = true;
-    } else {
-      sexButtons[i].disabled = regionSelected && i > 0;
-    }
+    sexButtons[i].disabled = womenOnly;
   }
 
   // Highlight the selected generation buttons
@@ -840,7 +808,7 @@ const STORY_GENERATIONS = [1, 6];
 
 // Percentage (rounded) of one estimate for all of urban Chile
 function roundedPercent(indicatorId, age, generation, sex) {
-  return Math.round(getEstimate(indicatorId, age, generation, sex, 0).pct);
+  return Math.round(getEstimate(indicatorId, age, generation, sex).pct);
 }
 
 const STORIES = [
@@ -962,7 +930,6 @@ function showStory(storyIndex) {
   st.ind = indicatorPosition(story.indicator);
   st.sex = 0;
   st.compare = story.compare;
-  st.reg = 0;
   st.only = false;
   st.sel = STORY_GENERATIONS.slice();   // a copy of the list
   if (story.age !== 0) {

@@ -4,7 +4,7 @@ Run it after build_indicators.py:  python3 data_prep/export_site_data.py
 It only needs the standard library. If you add an indicator in build_indicators.py, also add it to the
 EN dictionary below (English label and group).
 
-Output: a JavaScript file that defines `window.ENSSEX_DATA = {"ind": [{id, label, group, kind}, ...], "rows": [[ind, ref_age, generation, sex, region, pct, ci_low, ci_high, n], ...]}
+Output: a JavaScript file that defines `window.ENSSEX_DATA = {"ind": [{id, label, group, kind}, ...], "rows": [[ind, ref_age, generation, sex, pct, ci_low, ci_high, n], ...]}
 (see the comment at the top of app/generations.js for what each column means).
 It is a .js file (not .json) on purpose: scripts can be loaded straight from disk, so the page works when opened
 by double-clicking it, without a local web server (browsers block `fetch` of local files).
@@ -40,7 +40,6 @@ EN = {
     "aborto_acuerdo": ("Agree: a woman should have the right to end a pregnancy if she does not want to be a mother (Q28, item 5)", "Experiences and attitudes"),
 }
 
-WOMEN = ("hito_menarquia", "hito_primer_embarazo")  # indicators asked of women only
 ids = [r["indicador"] for r in m]
 missing = [i for i in ids if i not in EN]
 assert not missing, missing
@@ -52,14 +51,8 @@ rows = []
 for r in d:
     if int(r["n"]) < 10:  # estimates with fewer than 10 respondents are not worth shipping
         continue
-    reg0 = r["region_cod"] == "0"
-    only_women = r["indicador"] in WOMEN
-    # Keep: all sex splits for the national estimate; for regions keep only the "Total" row
-    # (or the women row for women-only indicators), because the app shows regions without a sex split.
-    if not (reg0 or (r["sexo"] == "Total" and not only_women) or (r["sexo"] == "Mujer" and only_women)):
-        continue
     age = int(float(r["edad_ref"])) if r["edad_ref"] else 0
-    rows.append([ix[r["indicador"]], age, coh.index(r["cohorte"]), sx.index(r["sexo"]), int(r["region_cod"]),
+    rows.append([ix[r["indicador"]], age, coh.index(r["cohorte"]), sx.index(r["sexo"]),
                  round(float(r["pct"]), 1), round(float(r["ic_inf"]), 1), round(float(r["ic_sup"]), 1), int(r["n"])])
 ind = [{"id": r["indicador"], "label": EN[r["indicador"]][0], "group": EN[r["indicador"]][1], "kind": r["kind"]} for r in m]
 

@@ -33,7 +33,7 @@ The page opens with a short introduction and two tabs: **Generations over time**
 
 **2. Change the question.** The indicator menu has 20 indicators in three groups: milestones (first sex, first kiss, first period, first pregnancy), how the first time was (wanted it then, used contraception or a condom, talked about pregnancy and STIs beforehand, partner 5+ years older), and experiences and attitudes (sex education, accepting a gay, lesbian, bisexual or trans child, the right to end a pregnancy). For the last two groups the chart becomes one dot per generation with its 95 % confidence interval.
 
-**3. Split by sex and region.** "Men / Women / Compare" shows the two sexes side by side. Questions asked only of women (first period, first pregnancy) lock the sex to women. Choosing a region shows the total for that region only, and any group with fewer than 30 respondents is not drawn. Example: women who had had their first pregnancy by age 18 fell from 27 % (born in the 1980s) to 8 % (born in the 2000s).
+**3. Split by sex.** "Men / Women / Compare" shows the two sexes side by side. Questions asked only of women (first period, first pregnancy) lock the sex to women. Any group with fewer than 30 respondents is not drawn. Example: women who had had their first pregnancy by age 18 fell from 27 % (born in the 1980s) to 8 % (born in the 2000s).
 
 **4. See how the first time happened.** The second tab shows stacked areas by year of birth. Switch between *with whom* (Q62) and *why* (Q63). Hovering shows the values of every category for that birth year; clicking a band or a label highlights it. 
 

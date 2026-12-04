@@ -4,8 +4,7 @@ Daniela Avayu · Data Visualization for Public Policy (CAPP, University of Chica
 
 ## Description
 
-Chile is a conservative country: most people are Christian and abortion is legal only under three circumstances.
-In 2022-23 the Ministry of Health ran the first national survey of its kind in decades, the
+Chile is a conservative country, many topics are taboo, and it is hard to put some of them on the table. In 2022-23 the Ministry of Health ran the first national survey of its kind since 1998, the
 **National Survey of Health, Sexuality and Gender (ENSSEX)**, with 20,392 adults. This project uses it to make
 topics that are hard or embarrassing to talk about (first sexual experience, condoms, abortion, sex education,
 attitudes toward sexual diversity) easy to explore, by comparing **generations** (birth cohorts).
@@ -17,7 +16,7 @@ The interactive is a single page that is read from top to bottom, with two secti
    data says, a chart, a box to write an anonymous answer, and a wall of post-its with the answers. The answers
    are saved in the browser of the computer where the page is open (no server). Add `?admin` to the page address
    to delete answers or download a backup.
-2. **Learn more**: the full explorer. Pick an indicator, a sex, a region and a reference age, and compare how each
+2. **Learn more**: the full explorer. Pick an indicator, a sex and a reference age, and compare how each
    generation (≤1959, 1960s, ... 2000s) answered. Milestones ("had first sex / first kiss / first period /
    first pregnancy by age X") are drawn as lines across ages; opinions and experiences as dots with 95 %
    confidence intervals. Hover for exact values, click a generation to highlight it.
@@ -46,7 +45,7 @@ To open it, double-click `app/index.html`.
   describes the population, not only the sample. Standard errors use the complex survey design (strata
   `varstrat`, clusters `varunit`, Taylor linearisation, single-PSU strata treated as certainty units, subpopulation
   estimation). Confidence intervals are `estimate ± 1.96 SE`, clipped to 0-100.
-  Independent checks: (1) all national estimates (1,087) and a random sample of 500 regional ones were recomputed
+  Independent checks: (1) all 1,159 estimates were recomputed
   with R's `survey` package (strata `varstrat`, clusters `varunit`, weight `w_personas_cal`) and match the Python
   results to within 0.005 percentage points, with identical sample sizes; (2) with the Ministry's convention
   (NS/NR in the denominator) the same data reproduce the Ministry's published figures exactly: 62.3 % (men) and 65.8 %
