@@ -5,7 +5,9 @@
     --surface:#fcf8ff; --panel:#ffffff; --line:#e7dcf0; --grid:#f0e8f6; --lav:#f5e1ff;
     --ink:#44546a; --ink2:#5f6b7d; --ink3:#8a93a3;
     --accent:#8878b7; --accent-dark:#4a3d78; --pink:#e86ea2; --ghost:#c9c8c2;
-    --c1:#c3b8e0; --c2:#aca1ce; --c3:#9888c1; --c4:#8878b7; --c5:#6a5a9c; --c6:#4a3d78;
+    /* Generation colors (oldest -> newest). The hue moves from teal through blue, violet and pink to a dark plum,
+       and the lightness also changes, so neighbouring lines are easy to tell apart. */
+    --c1:#3fa9b5; --c2:#4f86d9; --c3:#7a63c9; --c4:#b657c2; --c5:#ee6aa0; --c6:#7a1450;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--surface);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
