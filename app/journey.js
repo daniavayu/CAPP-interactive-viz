@@ -355,8 +355,8 @@ steps.push({
   canNext: function () { return answers.reason !== null; },
   render: function (host) {
     host.innerHTML =
-      '<h2>Why did it happen?</h2>' +
-      '<p class="sub">The survey asked people what the main reason for their first time was. What would you say?</p>' +
+      '<h2>Why did you have sex for the first time?</h2>' +
+      '<p class="sub">The survey asked people: <i>what was the main reason you had sex for the first time?</i> What would you say?</p>' +
       '<div class="jchips" id="jReasonChips"></div>' +
       '<div id="jReasonResult"></div>';
     const chips = host.querySelector("#jReasonChips");
@@ -390,7 +390,7 @@ function reasonBars() {
   // each row is [year, n, %cat1, %cat2, ...]; the categories are: Love, Attraction or desire, Curiosity,
   // Pleasing a partner / peers / losing virginity, Other (the last two are shown together as "Something else")
   const values = [best[2], best[3], best[4], best[5] + best[6]];
-  let html = '<p class="sub" style="margin-top:14px">People born around <b>' + best[0] + '</b> answered:</p><div class="row-bars">';
+  let html = '<p class="sub" style="margin-top:14px">For people born around <b>' + best[0] + '</b>, the main reason was:</p><div class="row-bars">';
   for (let i = 0; i < 4; i++) {
     const mine = (answers.reason === i);
     html += '<div class="r' + (mine ? " mine" : "") + '"><div class="name">' + REASONS[i] + (mine ? " (you)" : "") + '</div>' +
@@ -398,7 +398,7 @@ function reasonBars() {
   }
   html += '</div>';
   if (typeof answers.reason === "number") {
-    html += '<div class="callout">' + Math.round(values[answers.reason]) + ' % of people born around your year gave the same answer as you.</div>';
+    html += '<div class="callout">' + Math.round(values[answers.reason]) + ' % of people born around your year gave the same reason as you.</div>';
   }
   return html;
 }
@@ -437,11 +437,16 @@ steps.push({
         statCard("Talking about STIs", pct(talkedSti), "talked with their partner about avoiding STIs before the first time") +
       '</div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">' +
-        '<a class="jbtn" style="text-decoration:none" href="#learn">Explore more</a>' +
+        '<a class="jbtn" id="jExplore" style="text-decoration:none" href="#learn">Explore more</a>' +
         '<button class="jbtn ghost" id="jAgain">Start again</button>' +
       '</div>';
+    host.querySelector("#jExplore").onclick = function (e) {
+      e.preventDefault();      // the section is hidden until now, so we open it and scroll to it ourselves
+      openLearnMore();
+    };
     host.querySelector("#jAgain").onclick = function () {
       answers.birthYear = answers.sex = answers.firstTime = answers.compareGen = answers.reason = null;
+      journeyFinished = false;
       lockLearnMore();               // a new person: "Learn more" is locked again
       goTo(0);
       document.getElementById("start").scrollIntoView({ behavior: "smooth" });
@@ -456,10 +461,13 @@ function statCard(title, big, small) {
 
 
 // ---------------------------------------------------------------------
-// 5b. LOCK: "Learn more" opens only after the person has finished the journey
+// 5b. LOCK: "Learn more" opens only when the person has finished the journey AND presses "Explore more"
 // ---------------------------------------------------------------------
 const learnSection = document.getElementById("learn");
 const learnLink = document.getElementById("navLearn");
+let journeyFinished = false;   // true once the person has reached the last window
+
+const LOCKED_TITLE = "Answer the questions in “Start here” to unlock this section";
 
 function unlockLearnMore() {
   learnSection.hidden = false;
@@ -472,14 +480,25 @@ function unlockLearnMore() {
 function lockLearnMore() {
   learnSection.hidden = true;
   learnLink.classList.add("locked");
-  learnLink.title = "Answer the questions in “Start here” to unlock this section";
+  learnLink.title = LOCKED_TITLE;
 }
 
-// While it is locked, the link in the menu only takes the person back to the journey
+// Opens "Learn more" and scrolls down to it
+function openLearnMore() {
+  unlockLearnMore();
+  learnSection.scrollIntoView({ behavior: "smooth" });
+}
+
+// The link of the menu: while it is locked, it opens the section only if the journey is finished;
+// if not, it takes the person back to the journey
 learnLink.addEventListener("click", function (e) {
   if (learnLink.classList.contains("locked")) {
     e.preventDefault();
-    document.getElementById("start").scrollIntoView({ behavior: "smooth" });
+    if (journeyFinished) {
+      openLearnMore();
+    } else {
+      document.getElementById("start").scrollIntoView({ behavior: "smooth" });
+    }
   }
 });
 
@@ -511,7 +530,10 @@ function goTo(n) {
   host.style.animation = "";
   steps[current].render(host);
   refreshNav();
-  if (current === steps.length - 1) { unlockLearnMore(); }
+  if (current === steps.length - 1) {
+    journeyFinished = true;
+    if (learnSection.hidden) { learnLink.title = "Press “Explore more” (or click here) to open this section"; }
+  }
 }
 
 document.getElementById("jNext").onclick = function () { if (steps[current].canNext()) { goTo(current + 1); } };
