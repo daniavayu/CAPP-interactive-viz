@@ -3,8 +3,8 @@
 
   :root{
     --surface:#fcf8ff; --panel:#ffffff; --line:#e7dcf0; --grid:#f0e8f6; --lav:#f5e1ff;
-    --ink:#44546a; --ink2:#5f6b7d; --ink3:#8a93a3;
-    --accent:#8878b7; --accent-dark:#4a3d78; --pink:#e86ea2; --ghost:#c9c8c2;
+    --ink:#44546a; --ink2:#5f6b7d; --ink3:#6b7385;
+    --accent:#8878b7; --accent-dark:#4a3d78; --pink:#e86ea2;
     /* Generation colors (oldest -> newest). The hue moves from teal through blue, violet and pink to a dark plum,
        and the lightness also changes, so neighbouring lines are easy to tell apart. */
     --c1:#3fa9b5; --c2:#4f86d9; --c3:#7a63c9; --c4:#b657c2; --c5:#ee6aa0; --c6:#7a1450;
@@ -17,12 +17,11 @@
   .dots{display:flex;gap:7px;margin:0 0 14px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
   .yr{display:inline-block;background:var(--pink);color:#fff;font-weight:700;border-radius:8px;padding:1px 9px;font-size:15px;letter-spacing:.02em;margin-left:10px;vertical-align:middle}
   .wrap{max-width:1120px;margin:0 auto;padding:22px 24px 64px}
-  .badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--ink2);margin-bottom:12px;background:#fff}
   h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
   .lede{margin:0;color:var(--ink2);max-width:780px;font-size:16.5px;line-height:1.55}
   .lede .yr{margin-left:6px;font-size:12.5px;vertical-align:1px}
 
-  /* Controls bar (indicator, sex, region, age): a white card with the elements in a row */
+  /* Controls bar (indicator, sex, age): a white card with the elements in a row */
   .controls{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:flex-end;margin:24px 0 18px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
   .ctl label{display:block;font-size:11.5px;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
   select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:200px;max-width:340px}
@@ -37,8 +36,6 @@
   .hint{font-size:12px;color:var(--ink3);margin-top:4px;min-height:16px}
 
   /* .grid and .card: the white card that holds the main chart */
-  .grid{display:block}
-  @media(max-width:900px){.grid{grid-template-columns:1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .card h2{font-size:19px;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
   .card .sub{color:var(--ink2);font-size:13.5px;margin:0 0 12px}
@@ -83,10 +80,10 @@
 
   /* ---- Menu with the links to the sections (it stays at the top while scrolling) ---- */
   html{scroll-behavior:smooth}
-  .tabs{position:sticky;top:0;z-index:20;background:rgba(252,248,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .menu{position:sticky;top:0;z-index:20;background:rgba(252,248,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .nav-in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap}
-  .tabs a{font-size:15px;padding:12px 16px;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
-  .tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  .menu a{font-size:15px;padding:12px 16px;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .menu a:hover{color:var(--ink);border-bottom-color:var(--accent)}
   .section{scroll-margin-top:56px;padding-top:30px}
   .section-title{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
   .section-intro{margin:0 0 16px;color:var(--ink2);font-size:15px}
@@ -103,6 +100,8 @@
   #jStep{flex:1;animation:jslide .35s ease}
   @keyframes jslide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
   #journey h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  #journey h2.jtitle{font-size:30px;line-height:1.2;color:var(--ink);letter-spacing:-.02em}
+  #journey h2:focus{outline:none}
   #journey h2{font-size:24px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em;color:var(--accent-dark)}
   #journey p{margin:0 0 12px}
   #journey .sub{color:var(--ink2);font-size:14.5px}
@@ -125,7 +124,8 @@
   #journey .callout{background:#fbf3ff;border-left:4px solid var(--pink);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:15px}
   #journey .reveal{animation:jfade .5s ease}
   @keyframes jfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  #journey .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:2px}
+  #journey .ticks{display:flex;justify-content:space-between;padding:0 8px;font-size:12px;color:var(--ink3);margin-top:2px}
+  #journey .ticks span{width:0;display:flex;justify-content:center;white-space:nowrap}
   .jlegend{display:flex;gap:18px;font-size:12.5px;color:var(--ink2);margin:6px 0}
   .jlegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
   #journey .row-bars .r{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
@@ -149,6 +149,24 @@
   .jprogress i.on{background:var(--accent-dark)}
 
   /* ---- "Learn more" is locked until the journey is finished ---- */
-  .tabs a.locked{opacity:.45;cursor:not-allowed}
-  .tabs a.locked::after{content:" 🔒";font-size:13px}
-  .tabs a.locked:hover{color:var(--ink2);border-bottom-color:transparent}
+  .menu a.locked{color:var(--ink3);cursor:not-allowed}
+  .menu a.locked::after{content:" 🔒";font-size:13px}
+    .menu a.locked:hover{color:var(--ink3);border-bottom-color:transparent}
+
+  /* ---- Note under the journey while "Learn more" is locked ---- */
+  .locked-note{text-align:center;color:var(--ink3);font-size:13.5px;margin:12px 0 0}
+
+  /* ---- The stacked chart scrolls sideways on a narrow screen instead of shrinking until it cannot be read ---- */
+  .xscroll{overflow-x:auto}
+  #firstChart{min-width:640px}
+
+  /* ---- Narrow screens (phones) ---- */
+  @media(max-width:600px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .jcard{padding:22px 18px 16px}
+    select{min-width:0;max-width:100%;width:100%}
+    .ctl{width:100%}
+    .multi{grid-template-columns:1fr}
+    #journey .row-bars .name{width:120px}
+    .agebox input[type=range]{width:100%}
+  }

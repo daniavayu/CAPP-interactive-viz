@@ -115,16 +115,18 @@ function histogramSvg(sex, series, marker) {
   ymax = Math.max(10, Math.ceil(ymax * 1.15 / 5) * 5);
   const yOf = function (v) { return mt + ih - (v / ymax) * ih; };
 
-  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+  const names = series.map(function (s) { return GENERATION_NAMES[s.generation]; }).join(" and ");
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Histogram of the age at which ' + SEX_WORD[sex] + ' of the ' + names +
+    ' generation' + (series.length > 1 ? 's' : '') + ' had sex for the first time">';
   for (let t = 0; t <= ymax; t += (ymax > 30 ? 10 : 5)) {
     svg += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yOf(t) + '" y2="' + yOf(t) + '" stroke="#f0e8f6"/>';
-    svg += '<text x="' + (ml - 6) + '" y="' + (yOf(t) + 4) + '" text-anchor="end" font-size="11" fill="#8a93a3">' + t + '%</text>';
+    svg += '<text x="' + (ml - 6) + '" y="' + (yOf(t) + 4) + '" text-anchor="end" font-size="11" fill="#6b7385">' + t + '%</text>';
   }
   for (let i = 0; i < count; i++) {
     const age = first + i;
     svg += '<text x="' + (ml + slot * (i + 0.5)) + '" y="' + (H - 20) + '" text-anchor="middle" font-size="12" fill="#5f6b7d">' + (age === first ? "≤13" : age) + '</text>';
   }
-  svg += '<text x="' + (ml + iw / 2) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="11" fill="#8a93a3">Age at the first time</text>';
+  svg += '<text x="' + (ml + iw / 2) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="11" fill="#6b7385">Age at the first time</text>';
 
   // bars: the "ghost" series first (only an outline), the main series after (filled)
   series.forEach(function (s, k) {
@@ -164,7 +166,7 @@ steps.push({
   nextLabel: "Let’s begin",
   render: function (host) {
     host.innerHTML =
-      '<h1>If you had lived your life in Chile, what would your sexual tendencies and attitudes towards sex look like?</h1>' +
+      '<h2 class="jtitle">If you had lived your life in Chile, what would your sexual tendencies and attitudes towards sex look like?</h2>' +
       '<p class="intro">Chile is a conservative country. Many topics are taboo, and it is hard to put some of them on the table. ' +
       'I love data and visualization, and I thought this was the perfect chance to <b>start talking</b> about the things that are hard for us to talk about. ' +
       'This survey, run by the Ministry of Health in 2022-23, is the first of its kind in Chile since 1998, so it gave me data we have rarely had. ' +
@@ -185,15 +187,18 @@ steps.push({
       '<label class="k" for="jYear">Year you were born</label>' +
       '<input type="number" id="jYear" min="1920" max="2015" placeholder="1995">' +
       '<div id="jYearNote" class="small" style="margin-top:6px;min-height:20px"></div>' +
-      '<label class="k">Sex assigned at birth (the survey asked it this way)</label>' +
-      '<div class="jseg" id="jSex"><button data-s="1">Man</button><button data-s="2">Woman</button><button data-s="0">Prefer not to say</button></div>';
+      '<label class="k" id="jSexLabel">Sex assigned at birth (the survey asked it this way)</label>' +
+      '<div class="jseg" id="jSex" role="group" aria-labelledby="jSexLabel"><button data-s="1">Man</button><button data-s="2">Woman</button><button data-s="0">Prefer not to say</button></div>';
     const year = host.querySelector("#jYear");
     if (answers.birthYear) { year.value = answers.birthYear; }
 
     // A note that says which generation the person belongs to
     function showNote() {
       const note = host.querySelector("#jYearNote");
-      if (answers.birthYear === null) { note.textContent = ""; return; }
+      if (answers.birthYear === null) {
+        note.textContent = (year.value.length >= 4) ? "Please enter a whole year between 1920 and 2015." : "";
+        return;
+      }
       const g = myGeneration();
       note.textContent = answers.birthYear > 2004
         ? "You are younger than anyone in the survey (it asked people aged 18 or more in 2022), so we will use the youngest generation, " + GENERATION_NAMES[g] + "."
@@ -211,7 +216,8 @@ steps.push({
       }
       previousValue = year.value;
       const v = Number(year.value);
-      answers.birthYear = (v >= 1920 && v <= 2015) ? v : null;
+      answers.birthYear = (year.value !== "" && Number.isInteger(v) && v >= 1920 && v <= 2015) ? v : null;
+      answers.compareGen = null;   // a new year means a new generation, so the time machine starts again
       showNote();
       refreshNav();
     };
@@ -220,13 +226,16 @@ steps.push({
     const seg = host.querySelector("#jSex");
     function markSex() {
       Array.prototype.forEach.call(seg.children, function (b) {
-        b.classList.toggle("on", answers.sex !== null && Number(b.dataset.s) === answers.sex);
+        const isOn = answers.sex !== null && Number(b.dataset.s) === answers.sex;
+        b.classList.toggle("on", isOn);
+        b.setAttribute("aria-pressed", String(isOn));
       });
     }
     seg.onclick = function (e) {
       const b = e.target.closest("button");
       if (!b) { return; }
       answers.sex = Number(b.dataset.s);
+      answers.compareGen = null;
       markSex();
       refreshNav();
     };
@@ -243,7 +252,7 @@ steps.push({
     host.innerHTML =
       '<h2>How old were you when you had sex for the first time?</h2>' +
       '<p class="sub">Pick your age. Then we will show you how it compares with other <b>' + SEX_WORD[sex] + ' of the ' + GENERATION_NAMES[g] + ' generation</b>.</p>' +
-      '<div class="jchips" id="jAgeChips"></div>' +
+      '<div class="jchips" id="jAgeChips" role="group" aria-label="Age at the first time"></div>' +
       '<div id="jReveal"></div>';
 
     // The choices: 13 or younger, 14 ... 25, 26 or later, not yet, prefer not to say
@@ -259,7 +268,9 @@ steps.push({
     let alreadyShown = false;   // so the reveal animation only plays the first time
     function redraw() {
       Array.prototype.forEach.call(chipBox.children, function (c) {
-        c.classList.toggle("on", String(answers.firstTime) === c.dataset.v);
+        const isOn = String(answers.firstTime) === c.dataset.v;
+        c.classList.toggle("on", isOn);
+        c.setAttribute("aria-pressed", String(isOn));
       });
       const reveal = host.querySelector("#jReveal");
       if (answers.firstTime === null) { reveal.innerHTML = ""; return; }
@@ -313,14 +324,15 @@ steps.push({
   canNext: function () { return true; },
   render: function (host) {
     const mine = myGeneration(), sex = answers.sex;
-    if (answers.compareGen === null) { answers.compareGen = Math.max(1, mine - 2); }
+    // it starts two generations away: older if there is one, younger for the oldest generation
+    if (answers.compareGen === null) { answers.compareGen = (mine >= 2) ? Math.max(1, mine - 2) : 3; }
     host.innerHTML =
       '<h2>And if you had been born in a different generation?</h2>' +
       '<p class="sub">Move the slider to travel in time. The <b>colored bars</b> are your generation, the <b>dashed bars</b> are the generation you travel to.</p>' +
       '<div class="jlegend"><span><i style="background:' + GENERATION_COLORS[mine] + '"></i>You: ' + GENERATION_NAMES[mine] + '</span><span><i style="border:2px dashed #44546a;background:#fff"></i><b id="jTravelName"></b></span></div>' +
       '<div id="jHist"></div>' +
-      '<input type="range" id="jTravel" min="1" max="6" step="1">' +
-      '<div class="ticks"><span>≤1959</span><span>1960s</span><span>1970s</span><span>1980s</span><span>1990s</span><span>2000s</span></div>' +
+      '<input type="range" id="jTravel" min="1" max="6" step="1" aria-label="Generation to travel to">' +
+      '<div class="ticks" aria-hidden="true"><span>≤1959</span><span>1960s</span><span>1970s</span><span>1980s</span><span>1990s</span><span>2000s</span></div>' +
       '<div id="jTravelText" class="callout" style="margin-top:12px"></div>';
     const slider = host.querySelector("#jTravel");
     slider.value = answers.compareGen;
@@ -334,7 +346,7 @@ steps.push({
       const m2 = medianAge("hito_primera_relacion", other, sex, 13, 25);
       let text;
       if (other === mine) {
-        text = "This is you. Slide to the left to see how it was for older generations.";
+        text = "This is you. Move the slider to see how it was in other generations.";
       } else if (m1 === null || m2 === null) {
         text = "We do not have enough data to compare the typical age.";
       } else {
@@ -357,14 +369,16 @@ steps.push({
     host.innerHTML =
       '<h2>Why did you have sex for the first time?</h2>' +
       '<p class="sub">The survey asked people: <i>what was the main reason you had sex for the first time?</i> What would you say?</p>' +
-      '<div class="jchips" id="jReasonChips"></div>' +
+      '<div class="jchips" id="jReasonChips" role="group" aria-label="Main reason for the first time"></div>' +
       '<div id="jReasonResult"></div>';
     const chips = host.querySelector("#jReasonChips");
     chips.innerHTML = REASONS.map(function (r, i) { return '<button class="jchip" data-v="' + i + '">' + r + '</button>'; }).join("") +
       '<button class="jchip" data-v="skip">Prefer not to say</button>';
     function redraw() {
       Array.prototype.forEach.call(chips.children, function (c) {
-        c.classList.toggle("on", String(answers.reason) === c.dataset.v);
+        const isOn = String(answers.reason) === c.dataset.v;
+        c.classList.toggle("on", isOn);
+        c.setAttribute("aria-pressed", String(isOn));
       });
       host.querySelector("#jReasonResult").innerHTML = answers.reason === null ? "" : reasonBars();
     }
@@ -448,7 +462,7 @@ steps.push({
       answers.birthYear = answers.sex = answers.firstTime = answers.compareGen = answers.reason = null;
       journeyFinished = false;
       lockLearnMore();               // a new person: "Learn more" is locked again
-      goTo(0);
+      goTo(0, true);
       document.getElementById("start").scrollIntoView({ behavior: "smooth" });
     };
   }
@@ -469,8 +483,11 @@ let journeyFinished = false;   // true once the person has reached the last wind
 
 const LOCKED_TITLE = "Answer the questions in “Start here” to unlock this section";
 
+const lockedNote = document.getElementById("lockedNote");
+
 function unlockLearnMore() {
   learnSection.hidden = false;
+  lockedNote.hidden = true;
   learnLink.classList.remove("locked");
   learnLink.title = "";
   // the explorer was drawn while it was hidden (with no width), so it has to be drawn again
@@ -479,6 +496,7 @@ function unlockLearnMore() {
 
 function lockLearnMore() {
   learnSection.hidden = true;
+  lockedNote.hidden = false;
   learnLink.classList.add("locked");
   learnLink.title = LOCKED_TITLE;
 }
@@ -523,21 +541,32 @@ function refreshNav() {
   document.getElementById("jProgress").innerHTML = dots;
 }
 
-function goTo(n) {
+function goTo(n, moveFocus) {
   current = n;
   host.style.animation = "none";
   host.offsetHeight;                // (forces the browser to notice, so the slide animation starts again)
   host.style.animation = "";
   steps[current].render(host);
   refreshNav();
+  if (moveFocus) {
+    const title = host.querySelector("h2");
+    if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
+  }
   if (current === steps.length - 1) {
     journeyFinished = true;
     if (learnSection.hidden) { learnLink.title = "Press “Explore more” (or click here) to open this section"; }
   }
 }
 
-document.getElementById("jNext").onclick = function () { if (steps[current].canNext()) { goTo(current + 1); } };
-document.getElementById("jBack").onclick = function () { if (current > 0) { goTo(current - 1); } };
+// Somebody who has not had sex yet is not asked why: window 4 ("Why did you have sex for the first time?") is skipped
+function nextIndex() {
+  return (current === 3 && answers.firstTime === "notyet") ? 5 : current + 1;
+}
+function backIndex() {
+  return (current === 5 && answers.firstTime === "notyet") ? 3 : current - 1;
+}
+document.getElementById("jNext").onclick = function () { if (steps[current].canNext()) { goTo(nextIndex(), true); } };
+document.getElementById("jBack").onclick = function () { if (current > 0) { goTo(backIndex(), true); } };
 
 goTo(0);
 

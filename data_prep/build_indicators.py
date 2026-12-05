@@ -243,7 +243,7 @@ def main():
     out["ic_inf"] = (out["pct"] - 1.96 * out["se"]).clip(lower=0)
     out["ic_sup"] = (out["pct"] + 1.96 * out["se"]).clip(upper=100)
     out["n_bajo"] = out["n"] < MIN_N
-    out[["pct", "se", "ic_inf", "ic_sup"]] = out[["pct", "se", "ic_inf", "ic_sup"]].round(2)
+    out[["pct", "se", "ic_inf", "ic_sup"]] = out[["pct", "se", "ic_inf", "ic_sup"]].round(4)   # 4 decimals: the page rounds again, and a number such as 54.496 must not become 54.50 first
 
     meta = (pd.DataFrame([{k: s[k] for k in ("id", "label", "group", "kind", "desc", "vars", "sexo_only")}
                           for s in specs])

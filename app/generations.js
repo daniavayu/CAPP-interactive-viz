@@ -114,14 +114,12 @@ function newState() {
 // A "view" says where and how a chart is drawn:
 //   st          = the state of that chart
 //   legend      = the element where the small legend (men / women) goes
-//   interactive = true if the user can click on the chart to change it
 //   redraw      = the function that draws the chart again
 // The drawing functions below receive the view.
 const explorerState = newState();
 const explorerView = {
   st: explorerState,
   legend: document.getElementById("legend"),
-  interactive: true,
   redraw: function () { renderExplorer(); }
 };
 
@@ -140,7 +138,7 @@ function ageList(st) {
   return agesByIndicator[st.ind];
 }
 
-// Called when a generation is clicked (only in interactive charts). We keep at most 2 selected:
+// Called when a generation is clicked. We keep at most 2 selected:
 // clicking a selected one removes it (but never the last one);
 // clicking a new one adds it, and if there are now 3 we drop the oldest pick.
 function pickGeneration(view, generation) {
@@ -282,7 +280,12 @@ function getSubtitle(st) {
 // =====================================================================
 
 // Small text used for the axis numbers
-const AXIS_STYLE = "font-size:11.5px;fill:#8a93a3";
+const AXIS_STYLE = "font-size:11.5px;fill:#6b7385";
+
+// A text that describes the chart for people who cannot see it (screen readers)
+function chartDescription(st) {
+  return "Chart: " + getTitle(st);
+}
 
 // drawChart(view, box) erases the box and draws the chart of the view inside it:
 //  - milestones      -> drawMilestoneChart (one line per generation across ages)
@@ -290,6 +293,7 @@ const AXIS_STYLE = "font-size:11.5px;fill:#8a93a3";
 //  - everything else -> drawDotChart (one dot per generation with its confidence interval)
 function drawChart(view, box) {
   const st = view.st;
+  hideTip();
   view.legend.innerHTML = "";
   box.innerHTML = "";
 
@@ -344,13 +348,13 @@ function drawMilestoneChart(host, view, sex) {
 
   // Two "scales": they turn an age or a percentage into a position on the screen
   function xOf(age) {
-    return marginLeft + (age - firstAge) / (lastAge - firstAge) * innerWidth;
+    return marginLeft + (age - firstAge) / ((lastAge - firstAge) || 1) * innerWidth;
   }
   function yOf(percent) {
     return marginTop + (1 - percent / 100) * innerHeight;
   }
 
-  const svg = el("svg", { viewBox: "0 0 " + width + " " + height, height: height });
+  const svg = el("svg", { viewBox: "0 0 " + width + " " + height, height: height, role: "img", "aria-label": chartDescription(st) });
   host.appendChild(svg);
 
   // Horizontal grid lines and the % numbers on the left
@@ -434,16 +438,14 @@ function drawMilestoneChart(host, view, sex) {
       const text = el("text", { x: width - marginRight + 8, y: endLabels[i].y + 4 }, svg);
       text.textContent = GENERATION_NAMES[g];
       text.setAttribute("style", "font-size:12px;fill:#44546a;font-weight:" + (isSelected(st, g) ? 700 : 400));
-      if (view.interactive) {
-        text.style.cursor = "pointer";
-        text.onclick = function () { pickGeneration(view, g); };
-      }
+      text.style.cursor = "pointer";
+      text.onclick = function () { pickGeneration(view, g); };
     }
   }
 
   // Invisible vertical strips over each age.
-  // Hovering a strip shows a tooltip with all generations; clicking it sets that age (interactive charts only).
-  const stripWidth = innerWidth / (ages.length - 1);
+  // Hovering a strip shows a tooltip with all generations; clicking it sets that age.
+  const stripWidth = innerWidth / Math.max(ages.length - 1, 1);
   for (let i = 0; i < ages.length; i++) {
     const age = ages[i];
     const strip = el("rect", {
@@ -462,13 +464,11 @@ function drawMilestoneChart(host, view, sex) {
       showTip(event, html);
     };
     strip.onmouseleave = hideTip;
-    if (view.interactive) {
-      strip.style.cursor = "pointer";
-      strip.onclick = function () {
-        st.age = age;
-        view.redraw();
-      };
-    }
+    strip.style.cursor = "pointer";
+    strip.onclick = function () {
+      st.age = age;
+      view.redraw();
+    };
   }
 }
 
@@ -512,7 +512,7 @@ function drawDotChart(host, view) {
     view.legend.innerHTML = legend;
   }
 
-  const svg = el("svg", { viewBox: "0 0 " + width + " " + height, height: height });
+  const svg = el("svg", { viewBox: "0 0 " + width + " " + height, height: height, role: "img", "aria-label": chartDescription(st) });
   host.appendChild(svg);
 
   // Lilac background behind the highlighted generations
@@ -533,22 +533,18 @@ function drawDotChart(host, view) {
     label.setAttribute("style", AXIS_STYLE);
   }
 
-  // Generation names along the bottom (in interactive charts, click one to highlight it)
+  // Generation names along the bottom (click one to highlight it)
   for (let g = 1; g <= 6; g++) {
     const label = el("text", { x: xOf(g), y: height - 28, "text-anchor": "middle" }, svg);
     label.textContent = GENERATION_NAMES[g];
     const weight = isSelected(st, g) ? 700 : 400;
     const opacity = (st.only && !isSelected(st, g)) ? 0.35 : 1;
-    let style = "font-size:12.5px;fill:#44546a;font-weight:" + weight + ";opacity:" + opacity;
-    if (view.interactive) {
-      style += ";cursor:pointer";
-      label.onclick = function () { pickGeneration(view, g); };
-    }
-    label.setAttribute("style", style);
+    label.setAttribute("style", "font-size:12.5px;fill:#44546a;font-weight:" + weight + ";opacity:" + opacity + ";cursor:pointer");
+    label.onclick = function () { pickGeneration(view, g); };
   }
   const axisTitle = el("text", { x: marginLeft + innerWidth / 2, y: height - 4, "text-anchor": "middle" }, svg);
   axisTitle.textContent = "Generation (decade of birth)";
-  axisTitle.setAttribute("style", "font-size:11px;fill:#8a93a3");
+  axisTitle.setAttribute("style", "font-size:11px;fill:#6b7385");
 
   // Draw one line of dots for each sex
   for (let s = 0; s < sexes.length; s++) {
@@ -612,10 +608,8 @@ function drawDotChart(host, view) {
         showTip(event, pointTipHtml(tipLabel, estimate, color));
       };
       hitArea.onmouseleave = hideTip;
-      if (view.interactive) {
-        hitArea.style.cursor = "pointer";
-        hitArea.onclick = function () { pickGeneration(view, generation); };
-      }
+      hitArea.style.cursor = "pointer";
+      hitArea.onclick = function () { pickGeneration(view, generation); };
     }
 
     // Write the percentage above the last dot of the line
@@ -762,13 +756,16 @@ function syncControls() {
   for (let i = 0; i < sexButtons.length; i++) {
     const isActive = st.compare ? (i === 3) : (i === st.sex);
     sexButtons[i].classList.toggle("on", isActive);
+    sexButtons[i].setAttribute("aria-pressed", String(isActive));
     sexButtons[i].disabled = womenOnly;
   }
 
   // Highlight the selected generation buttons
   const chips = $("chips").children;
   for (let i = 0; i < chips.length; i++) {
-    chips[i].classList.toggle("on", isSelected(st, Number(chips[i].dataset.c)));
+    const chipOn = isSelected(st, Number(chips[i].dataset.c));
+    chips[i].classList.toggle("on", chipOn);
+    chips[i].setAttribute("aria-pressed", String(chipOn));
   }
 
   $("only").checked = st.only;

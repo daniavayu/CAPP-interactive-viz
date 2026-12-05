@@ -26,7 +26,9 @@ The interactive is a single page that is read from top to bottom, with two secti
 
 To open it, double-click `app/index.html`.
 
-![Generations over time](docs/screenshot-generations.png)
+![Start here: the journey](docs/screenshot-journey.png)
+
+![Learn more: generations over time](docs/screenshot-generations.png)
 
 ![How did the first time happen?](docs/screenshot-first-time.png)
 
@@ -48,11 +50,13 @@ To open it, double-click `app/index.html`.
   estimation). Confidence intervals are `estimate ± 1.96 SE`, clipped to 0-100.
   Independent checks: (1) all 1,159 estimates were recomputed
   with R's `survey` package (strata `varstrat`, clusters `varunit`, weight `w_personas_cal`) and match the Python
-  results to within 0.005 percentage points, with identical sample sizes; (2) with the Ministry's convention
+  results to within 0.0001 percentage points, with identical sample sizes; (2) with the Ministry's convention
   (NS/NR in the denominator) the same data reproduce the Ministry's published figures exactly: 62.3 % (men) and 65.8 %
   (women) aged 18-29 who used a contraceptive method at first sex (Ministry of Health, *Primeros resultados*, October 2023),
   and 80.8 % agreement that homosexuality is as valid as any other way of living sexuality and 44.7 % rating school sex
   education as bad or very bad (headline figures of the Ministry's results, as reported in the press).
+  (3) every number that the journey shows (the sentences under the histogram and the overview of each of the 18 combinations of generation and sex)
+  was recomputed directly from the microdata in R and matches what the page displays.
 - **Generations**: decade of birth, using the exact year of birth reported in the survey (`fecha_nacimiento_ano`). Fieldwork was August to December 2022 (the interview date `fecha` in the data; the user manual's table says 2023, which contradicts the data and the Ministry's own presentation of results in October 2023). Decades of birth:
   ≤1959, 1960s, 1970s, 1980s, 1990s, 2000s.
 - **Age milestones** ("by age X"): the base is people who have *completed* age X (aged X+1 or more), because

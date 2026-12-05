@@ -1,7 +1,7 @@
 (function () {   // wrapped in a function so this file's variables do not clash with generations.js
 
 /* ======================================================================
-   SECTION 3: "How did the first time happen?"  (stacked area chart, built with D3)
+   "How did the first time happen?" (part of the section "Learn more")  (stacked area chart, built with D3)
 
    For each year of birth, it shows the % of people in each category of two questions:
      - Q62: relationship with the first sexual partner
@@ -72,7 +72,7 @@ svg.append("text")
   .attr("y", HEIGHT - 2)
   .attr("text-anchor", "middle")
   .attr("font-size", 11.5)
-  .attr("fill", "#8a93a3")
+  .attr("fill", "#6b7385")
   .text("Year of birth");
 
 // Two drawing layers. The order matters: the areas go below the labels.

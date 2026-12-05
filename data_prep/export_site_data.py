@@ -53,7 +53,7 @@ for r in d:
         continue
     age = int(float(r["edad_ref"])) if r["edad_ref"] else 0
     rows.append([ix[r["indicador"]], age, coh.index(r["cohorte"]), sx.index(r["sexo"]),
-                 round(float(r["pct"]), 1), round(float(r["ic_inf"]), 1), round(float(r["ic_sup"]), 1), int(r["n"])])
+                 round(float(r["pct"]), 4), round(float(r["ic_inf"]), 4), round(float(r["ic_sup"]), 4), int(r["n"])])   # 4 decimals: the page rounds them again, and rounding twice can move a number by one point
 ind = [{"id": r["indicador"], "label": EN[r["indicador"]][0], "group": EN[r["indicador"]][1], "kind": r["kind"]} for r in m]
 
 out = root / "app" / "generations_data.js"
