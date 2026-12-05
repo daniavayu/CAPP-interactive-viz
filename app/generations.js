@@ -791,6 +791,10 @@ buildControls();
 fixAgeRange();
 renderExplorer();
 
+// "Learn more" starts hidden and opens when the journey is finished (journey.js). The chart is drawn according to the
+// width of its container, so it has to be drawn again at that moment.
+addEventListener("learn-unlocked", renderExplorer);
+
 // Redraw the chart when the window is resized. The timer waits until the user stops resizing
 // (otherwise it would redraw on every single pixel).
 let resizeTimer;

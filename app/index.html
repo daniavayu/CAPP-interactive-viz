@@ -18,7 +18,7 @@
 <nav class="tabs" id="nav">
   <div class="nav-in">
     <a href="#start">Start here</a>
-    <a href="#learn">Learn more</a>
+    <a href="#learn" id="navLearn" class="locked" title="Answer the questions in “Start here” to unlock this section">Learn more</a>
   </div>
 </nav>
 
@@ -46,7 +46,7 @@
        The <select> elements and buttons are empty on purpose: JavaScript fills them in buildControls()
        (so the list of indicators comes from the data and is never typed by hand).
        ===================================================================== -->
-  <section id="learn" class="section">
+  <section id="learn" class="section" hidden>   <!-- hidden until the person finishes the journey (see journey.js) -->
     <h2 class="section-title">Learn more</h2>
     <p class="section-intro">There is much more in the data. Explore any of the questions, or see how the first time happened.</p>
 

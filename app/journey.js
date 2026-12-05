@@ -442,7 +442,9 @@ steps.push({
       '</div>';
     host.querySelector("#jAgain").onclick = function () {
       answers.birthYear = answers.sex = answers.firstTime = answers.compareGen = answers.reason = null;
+      lockLearnMore();               // a new person: "Learn more" is locked again
       goTo(0);
+      document.getElementById("start").scrollIntoView({ behavior: "smooth" });
     };
   }
 });
@@ -451,6 +453,35 @@ steps.push({
 function statCard(title, big, small) {
   return '<div class="stat"><div class="stat-title">' + title + '</div><div class="stat-big">' + big + '</div><div class="stat-small">' + small + '</div></div>';
 }
+
+
+// ---------------------------------------------------------------------
+// 5b. LOCK: "Learn more" opens only after the person has finished the journey
+// ---------------------------------------------------------------------
+const learnSection = document.getElementById("learn");
+const learnLink = document.getElementById("navLearn");
+
+function unlockLearnMore() {
+  learnSection.hidden = false;
+  learnLink.classList.remove("locked");
+  learnLink.title = "";
+  // the explorer was drawn while it was hidden (with no width), so it has to be drawn again
+  window.dispatchEvent(new Event("learn-unlocked"));
+}
+
+function lockLearnMore() {
+  learnSection.hidden = true;
+  learnLink.classList.add("locked");
+  learnLink.title = "Answer the questions in “Start here” to unlock this section";
+}
+
+// While it is locked, the link in the menu only takes the person back to the journey
+learnLink.addEventListener("click", function (e) {
+  if (learnLink.classList.contains("locked")) {
+    e.preventDefault();
+    document.getElementById("start").scrollIntoView({ behavior: "smooth" });
+  }
+});
 
 
 // ---------------------------------------------------------------------
@@ -480,6 +511,7 @@ function goTo(n) {
   host.style.animation = "";
   steps[current].render(host);
   refreshNav();
+  if (current === steps.length - 1) { unlockLearnMore(); }
 }
 
 document.getElementById("jNext").onclick = function () { if (steps[current].canNext()) { goTo(current + 1); } };

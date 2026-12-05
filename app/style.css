@@ -147,3 +147,8 @@
   .jbtn:disabled{opacity:.35;cursor:not-allowed}
   .jprogress i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin:0 4px}
   .jprogress i.on{background:var(--accent-dark)}
+
+  /* ---- "Learn more" is locked until the journey is finished ---- */
+  .tabs a.locked{opacity:.45;cursor:not-allowed}
+  .tabs a.locked::after{content:" 🔒";font-size:13px}
+  .tabs a.locked:hover{color:var(--ink2);border-bottom-color:transparent}
