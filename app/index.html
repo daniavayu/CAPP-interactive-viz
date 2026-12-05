@@ -11,10 +11,10 @@
 <div class="hero"><div class="in">
   <div class="dots"><i style="background:#85cdd4"></i><i style="background:#a2d4cd"></i><i style="background:#fecb5b"></i><i style="background:#fed378"></i><i style="background:#be80b7"></i><i style="background:#d3a9cf"></i><i style="background:#8878b7"></i><i style="background:#aca1ce"></i><i style="background:#63c9ee"></i><i style="background:#a1dbf5"></i></div>
   <h1>Let’s talk about the things that make us uncomfortable</h1>
-  <p class="lede">Chile is a conservative country. Many topics are taboo, and it is hard to put some of them on the table. I love data and visualization, and I thought this was the perfect chance to <b>start talking</b> about the things that are hard for us to talk about. This survey, run by the Ministry of Health in 2022-23, is the first of its kind in Chile since 1998, so it gave me data we have rarely had. That is why I decided to start here. <span class="yr">ENSSEX 2022-23</span></p>
+  <p class="lede">Data from the National Survey of Health, Sexuality and Gender, Ministry of Health of Chile. <span class="yr">ENSSEX 2022-23</span></p>
 </div></div>
 
-<!-- ===== MENU: links to the three sections of this page (it stays at the top while scrolling) ===== -->
+<!-- ===== MENU: links to the two sections of this page (it stays at the top while scrolling) ===== -->
 <nav class="tabs" id="nav">
   <div class="nav-in">
     <a href="#start">Start here</a>
@@ -26,46 +26,17 @@
 
   <!-- =====================================================================
        SECTION 1: START HERE
-       The page is read from top to bottom: pick a question, read what the data says,
-       look at the chart, write your own answer, and read the answers of other people (the wall).
-       Everything with an id is filled in by generations.js.
+       A journey, one window at a time: the person answers a few questions and each answer opens the next window.
+       The windows are drawn by journey.js (inside #jStep); here there is only the frame, the buttons and the progress dots.
        ===================================================================== -->
   <section id="start" class="section">
-    <h2 class="section-title">Start here</h2>
-    <p class="section-intro">Pick a question. First see what the data says, then add your own answer to the wall.</p>
-
-    <!-- The buttons are created by JavaScript from the STORIES list -->
-    <div id="storyButtons"></div>
-
-    <div class="card story" id="story">
-      <!-- 1. The question -->
-      <p class="step">The question</p>
-      <h3 class="story-question" id="storyQuestion"></h3>
-
-      <!-- 2. What the data says: a sentence and the chart -->
-      <p class="step">What the data says</p>
-      <div class="story-card" id="storyText"></div>
-      <h4 class="story-chart-title" id="storyChartTitle"></h4>
-      <p class="sub" id="storyChartSub"></p>
-      <div id="storyLegend"></div>
-      <div id="storyChart"></div>
-
-      <!-- 3. Your turn: write an answer. 4. The wall with all the answers.
-           The answers are saved in this browser (localStorage), see section 3c in generations.js. -->
-      <p class="step">Your turn</p>
-      <p class="sub">Anonymous. Please do not write names or personal details. Everyone near this screen can read the wall.</p>
-      <textarea id="wallText" maxlength="200" rows="3" placeholder="Write your answer here..."></textarea>
-      <div class="wall-row">
-        <span id="wallCount">0 / 200</span>
-        <button id="wallPost" class="wall-btn">Post my answer</button>
+    <div class="jcard" id="journey">
+      <div id="jStep"></div>
+      <div class="jnav">
+        <button class="jbtn ghost" id="jBack">Back</button>
+        <div class="jprogress" id="jProgress"></div>
+        <button class="jbtn" id="jNext">Next</button>
       </div>
-      <!-- Only visible when the page address ends in ?admin -->
-      <div class="wall-admin" id="wallAdmin" hidden>
-        <button id="wallExport" class="wall-btn secondary">Download backup</button>
-        <button id="wallClear" class="wall-btn secondary">Delete all answers</button>
-      </div>
-      <p class="step">The wall</p>
-      <div class="notes" id="wallNotes"></div>
     </div>
   </section>
 
@@ -134,6 +105,7 @@
 <script src="d3.v7.min.js"></script>
 <script src="generations_data.js"></script>
 <script src="first_time_data.js"></script>
+<script src="journey.js"></script>
 <script src="generations.js"></script>
 <script src="first_time.js"></script>
 </body>

@@ -1,16 +1,15 @@
 (function () {   // everything is wrapped in a function so this file's variables do not clash with first_time.js
 
 /* =====================================================================
-   HOW THIS FILE WORKS (sections "Start here" and "Learn more")
+   HOW THIS FILE WORKS (section "Learn more": the explorer)
 
    1) The data comes from generations_data.js, which defines window.ENSSEX_DATA.
       (That file is built by data_prep/export_site_data.py.)
-   2) There are TWO charts on the page, and both are drawn with the same functions:
-        - the story chart  (section "Start here"): fixed, with no menus
-        - the explorer     (section "Learn more"): the user chooses everything
-      Each chart has its own "state" (what is selected) and its own "view"
-      (where to draw it and whether the user can click on it).
-   3) When something changes, we update the state and draw the chart again from scratch.
+   2) The "state" says what the chart shows (indicator, sex, age, highlighted generations),
+      and the "view" says where the chart is drawn and whether the user can click on it.
+   3) When the user touches a control, we update the state and draw the chart again from scratch.
+
+   (The journey of the section "Start here" is in journey.js.)
    ===================================================================== */
 
 
@@ -117,19 +116,13 @@ function newState() {
 //   legend      = the element where the small legend (men / women) goes
 //   interactive = true if the user can click on the chart to change it
 //   redraw      = the function that draws the chart again
-// The functions below receive a view, so they work for both charts.
+// The drawing functions below receive the view.
 const explorerState = newState();
 const explorerView = {
   st: explorerState,
   legend: document.getElementById("legend"),
   interactive: true,
   redraw: function () { renderExplorer(); }
-};
-const storyView = {
-  st: newState(),
-  legend: document.getElementById("storyLegend"),
-  interactive: false,
-  redraw: function () { renderStoryChart(); }
 };
 
 // Small questions about a state
@@ -285,7 +278,7 @@ function getSubtitle(st) {
 
 
 // =====================================================================
-// 6. DRAWING (used by both charts)
+// 6. DRAWING
 // =====================================================================
 
 // Small text used for the axis numbers
@@ -791,341 +784,19 @@ function renderExplorer() {
 
 
 // =====================================================================
-// 8. SECTION "START HERE" (the stories)
-// =====================================================================
-
-// Each story is a ready-made chart plus a short text:
-//   act       = the group it belongs to (the stories go from "what we were taught" to "what we think today")
-//   title     = text of the button
-//   indicator = id of the indicator to show
-//   compare   = true to show men and women side by side
-//   age       = reference age (only for milestones)
-//   text()    = a sentence that describes what the chart shows. The numbers are read from the data,
-//               so they always match the chart.
-//   question  = a question to start a conversation
-// The generations 1 and 6 (born up to 1959, and born in the 2000s) are highlighted in every story.
-const STORY_GENERATIONS = [1, 6];
-
-// Percentage (rounded) of one estimate for all of urban Chile
-function roundedPercent(indicatorId, age, generation, sex) {
-  return Math.round(getEstimate(indicatorId, age, generation, sex).pct);
-}
-
-const STORIES = [
-  {
-    act: "What we were taught",
-    title: "Sex education at school",
-    indicator: "educ_sexual_media",
-    compare: false,
-    age: 0,
-    text: function () {
-      const id = "educ_sexual_media";
-      return "Among people born up to 1959, " + roundedPercent(id, 0, 1, 0) + " % say they received sex education in secondary school. " +
-        "Among those born in the 2000s, " + roundedPercent(id, 0, 6, 0) + " %.";
-    },
-    question: "Did anyone talk to you about sex, at school or at home? What would you have liked to hear?"
-  },
-  {
-    act: "What we were taught",
-    title: "Condom at the first time",
-    indicator: "primera_condon",
-    compare: false,
-    age: 0,
-    text: function () {
-      const id = "primera_condon";
-      return "Among people born up to 1959, " + roundedPercent(id, 0, 1, 0) + " % used a condom the first time they had sex. " +
-        "Among those born in the 2000s, " + roundedPercent(id, 0, 6, 0) + " %.";
-    },
-    question: "Is it easier to talk about protection today than it was for your parents?"
-  },
-  {
-    act: "What we lived",
-    title: "First sex by age 18, men and women",
-    indicator: "hito_primera_relacion",
-    compare: true,
-    age: 18,
-    text: function () {
-      const id = "hito_primera_relacion";
-      return "By age 18, among people born up to 1959, " + roundedPercent(id, 18, 1, 1) + " % of men and " + roundedPercent(id, 18, 1, 2) + " % of women had already had sex. " +
-        "Among those born in the 2000s: " + roundedPercent(id, 18, 6, 1) + " % of men and " + roundedPercent(id, 18, 6, 2) + " % of women.";
-    },
-    question: "Were boys and girls expected to live their first time differently in your family?"
-  },
-  {
-    act: "What we think today",
-    title: "Accepting a gay, lesbian or bisexual child",
-    indicator: "hijo_lgb_acepta",
-    compare: false,
-    age: 0,
-    text: function () {
-      const id = "hijo_lgb_acepta";
-      const transId = "hijo_trans_acepta";
-      return "Among people born up to 1959, " + roundedPercent(id, 0, 1, 0) + " % say they would accept a gay, lesbian or bisexual child. " +
-        "Among those born in the 2000s, " + roundedPercent(id, 0, 6, 0) + " %. " +
-        "For a trans child (another indicator in \"Learn more\"): " + roundedPercent(transId, 0, 1, 0) + " % and " + roundedPercent(transId, 0, 6, 0) + " %.";
-    },
-    question: "What would make this conversation easier at home?"
-  },
-  {
-    act: "What we think today",
-    title: "The right to end a pregnancy, men and women",
-    indicator: "aborto_acuerdo",
-    compare: true,
-    age: 0,
-    text: function () {
-      const id = "aborto_acuerdo";
-      return "% who agree that a woman should have the right to end a pregnancy if she does not want to be a mother. " +
-        "Among people born up to 1959: " + roundedPercent(id, 0, 1, 1) + " % of men and " + roundedPercent(id, 0, 1, 2) + " % of women. " +
-        "Among those born in the 2000s: " + roundedPercent(id, 0, 6, 1) + " % of men and " + roundedPercent(id, 0, 6, 2) + " % of women.";
-    },
-    question: "Do you talk about this topic with people who think differently from you?"
-  }
-];
-
-// Position of the selected story in STORIES
-let activeStory = 0;
-
-// Position of an indicator in IND, from its id
-function indicatorPosition(indicatorId) {
-  for (let i = 0; i < IND.length; i++) {
-    if (IND[i].id === indicatorId) {
-      return i;
-    }
-  }
-  return 0;
-}
-
-// Creates the story buttons, grouped by act
-function buildStories() {
-  let html = "";
-  let lastAct = null;
-  for (let i = 0; i < STORIES.length; i++) {
-    if (STORIES[i].act !== lastAct) {
-      if (lastAct !== null) {
-        html += "</div></div>";   // close the previous act
-      }
-      html += '<div class="act"><div class="act-name">' + STORIES[i].act + '</div><div class="act-buttons">';
-      lastAct = STORIES[i].act;
-    }
-    html += '<button class="story-btn" data-story="' + i + '">' + STORIES[i].title + "</button>";
-  }
-  html += "</div></div>";
-  $("storyButtons").innerHTML = html;
-
-  $("storyButtons").onclick = function (event) {
-    const button = event.target.closest(".story-btn");
-    if (button) {
-      showStory(Number(button.dataset.story));
-    }
-  };
-}
-
-// Shows a story: the question, the sentence, the chart and the wall
-function showStory(storyIndex) {
-  const story = STORIES[storyIndex];
-  activeStory = storyIndex;
-
-  // The state of the story chart: fixed by the story
-  const st = storyView.st;
-  st.ind = indicatorPosition(story.indicator);
-  st.sex = 0;
-  st.compare = story.compare;
-  st.only = false;
-  st.sel = STORY_GENERATIONS.slice();   // a copy of the list
-  if (story.age !== 0) {
-    st.age = story.age;
-  }
-
-  // Mark the active button
-  const buttons = document.querySelectorAll(".story-btn");
-  for (let i = 0; i < buttons.length; i++) {
-    buttons[i].classList.toggle("on", Number(buttons[i].dataset.story) === storyIndex);
-  }
-
-  $("storyQuestion").textContent = story.question;
-  $("storyText").textContent = story.text();
-  renderStoryChart();
-
-  $("wallText").value = "";          // start with an empty box for the new question
-  $("wallCount").textContent = "0 / 200";
-  renderWall();
-}
-
-// Draws the chart of the selected story
-function renderStoryChart() {
-  $("storyChartTitle").textContent = getTitle(storyView.st);
-  $("storyChartSub").textContent = getSubtitle(storyView.st);
-  drawChart(storyView, $("storyChart"));
-}
-
-
-// =====================================================================
-// 9. THE WALL OF POST-ITS
-// =====================================================================
-
-// Visitors write an anonymous answer to the question of the selected story, and it appears as a post-it.
-// The answers are saved with localStorage, a small storage that every browser has.
-// They stay on THIS computer and THIS browser, and they are still there after reloading the page.
-// There is no server: nobody can write from another computer.
-const WALL_KEY = "enssex_wall";
-const NOTE_COLORS = ["#fff3b0", "#ffd6e8", "#d4eef0", "#e8defa", "#ffe3c2"];   // yellow, pink, teal, lilac, orange
-const NOTE_TILTS = [-2, 1.5, -1, 2, 0.5];                                      // small rotations (degrees)
-
-// If the page address ends in ?admin, the wall also shows the buttons to download a backup and delete all the answers
-const ADMIN = location.search.indexOf("admin") !== -1;
-
-// Reads all the saved answers (a list of {id, story, text, color, time})
-function loadNotes() {
-  try {
-    const saved = localStorage.getItem(WALL_KEY);
-    if (saved) {
-      return JSON.parse(saved);
-    }
-  } catch (error) {
-    // the browser does not allow storage: we behave as if the wall were empty
-  }
-  return [];
-}
-
-function saveNotes(notes) {
-  try {
-    localStorage.setItem(WALL_KEY, JSON.stringify(notes));
-  } catch (error) {
-    alert("This browser could not save the answer.");
-  }
-}
-
-// Each answer belongs to a story. We use the indicator id as the name of the story.
-function currentStoryKey() {
-  return STORIES[activeStory].indicator;
-}
-
-// Draws the wall for the selected story
-function renderWall() {
-  $("wallAdmin").hidden = !ADMIN;
-
-  // Take the answers of this story, newest first
-  const all = loadNotes();
-  const notes = [];
-  for (let i = 0; i < all.length; i++) {
-    if (all[i].story === currentStoryKey()) {
-      notes.push(all[i]);
-    }
-  }
-  notes.sort(function (a, b) { return b.time - a.time; });
-
-  const container = $("wallNotes");
-  container.innerHTML = "";
-  if (notes.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "notes-empty";
-    empty.textContent = "No answers yet. Be the first to write one.";
-    container.appendChild(empty);
-  }
-  for (let i = 0; i < notes.length; i++) {
-    const note = document.createElement("div");
-    note.className = "note";
-    note.style.background = NOTE_COLORS[notes[i].color];
-    note.style.transform = "rotate(" + NOTE_TILTS[notes[i].color] + "deg)";
-    // textContent (and not innerHTML) so that what people type is never run as code
-    note.textContent = notes[i].text;
-    // Every post-it has an × button to delete it
-    const remove = document.createElement("button");
-    remove.textContent = "×";
-    remove.title = "Delete this answer";
-    remove.dataset.id = notes[i].id;
-    note.appendChild(remove);
-    container.appendChild(note);
-  }
-}
-
-// Saves the text of the box as a new answer
-function postNote() {
-  const text = $("wallText").value.trim();
-  if (text === "") {
-    return;
-  }
-  const notes = loadNotes();
-  notes.push({
-    id: Date.now() + "-" + Math.floor(Math.random() * 100000),
-    story: currentStoryKey(),
-    text: text,
-    color: Math.floor(Math.random() * NOTE_COLORS.length),
-    time: Date.now()
-  });
-  saveNotes(notes);
-  $("wallText").value = "";
-  $("wallCount").textContent = "0 / 200";
-  renderWall();
-}
-
-// Connects the wall buttons (runs once when the page loads)
-function buildWall() {
-  $("wallPost").onclick = postNote;
-
-  $("wallText").oninput = function () {
-    $("wallCount").textContent = $("wallText").value.length + " / 200";
-  };
-
-  // Delete one answer (the × button of a post-it). We ask first, in case it was a mis-click.
-  $("wallNotes").onclick = function (event) {
-    const button = event.target.closest("button");
-    if (!button) {
-      return;
-    }
-    if (!confirm("Delete this answer?")) {
-      return;
-    }
-    const notes = loadNotes();
-    const kept = [];
-    for (let i = 0; i < notes.length; i++) {
-      if (notes[i].id !== button.dataset.id) {
-        kept.push(notes[i]);
-      }
-    }
-    saveNotes(kept);
-    renderWall();
-  };
-
-  // Download all the answers as a file, as a backup
-  $("wallExport").onclick = function () {
-    const blob = new Blob([JSON.stringify(loadNotes(), null, 2)], { type: "application/json" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "wall_backup.json";
-    link.click();
-  };
-
-  $("wallClear").onclick = function () {
-    if (confirm("Delete ALL the answers of ALL the stories? This cannot be undone.")) {
-      saveNotes([]);
-      renderWall();
-    }
-  };
-}
-
-
-// =====================================================================
-// 10. START THE PAGE
+// 8. START THE PAGE
 // =====================================================================
 
 buildControls();
 fixAgeRange();
 renderExplorer();
 
-buildStories();
-buildWall();
-showStory(0);   // the page opens with the first story
-
-// Redraw both charts when the window is resized. The timer waits until the user stops resizing
+// Redraw the chart when the window is resized. The timer waits until the user stops resizing
 // (otherwise it would redraw on every single pixel).
 let resizeTimer;
 addEventListener("resize", function () {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function () {
-    renderExplorer();
-    renderStoryChart();
-  }, 120);
+  resizeTimer = setTimeout(renderExplorer, 120);
 });
 
 })();

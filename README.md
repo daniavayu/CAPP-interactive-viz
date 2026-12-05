@@ -11,11 +11,12 @@ attitudes toward sexual diversity) easy to explore, by comparing **generations**
 
 The interactive is a single page that is read from top to bottom, with two sections:
 
-1. **Start here**: five conversation starters (sex education, condom at the first time, first sex by age 18,
-   accepting a gay, lesbian or bisexual child, the right to end a pregnancy). Each one shows a question, what the
-   data says, a chart, a box to write an anonymous answer, and a wall of post-its with the answers. The answers
-   are saved in the browser of the computer where the page is open (no server). Add `?admin` to the page address
-   to delete answers or download a backup.
+1. **Start here**: a journey, one window at a time. The person tells us the year they were born and their sex,
+   chooses the age at which they had sex for the first time (and only then sees how it compares with their
+   generation in a histogram), travels in time with a slider to see other generations, says why it happened and
+   compares with people born around the same year, and ends with an overview of their generation (typical age of
+   the first kiss and the first time, sex education, condom use and talking about STIs). Everything is computed from the
+   survey data, and the answers are not saved anywhere. The code is in `app/journey.js`.
 2. **Learn more**: the full explorer. Pick an indicator, a sex and a reference age, and compare how each
    generation (≤1959, 1960s, ... 2000s) answered. Milestones ("had first sex / first kiss / first period /
    first pregnancy by age X") are drawn as lines across ages; opinions and experiences as dots with 95 %
@@ -75,7 +76,7 @@ To open it, double-click `app/index.html`.
 ## Repository structure
 
 ```
-app/                  the interactive (index.html, style.css, generations*.js and first_time*.js = code and data for each section, D3)
+app/                  the interactive (index.html, style.css, journey.js = "Start here", generations*.js and first_time*.js = code and data of "Learn more", D3)
 data/                 raw survey (.rdata) and data/processed/ (indicators.csv, indicators_meta.csv)
 data_prep/            Python: build_indicators.py (estimation) and the two export scripts
 docs/                 screenshots used in this README
