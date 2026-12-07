@@ -302,9 +302,8 @@ function draw(animate) {
       // Move the dashed line to that year
       crossLine.attr("x1", x(year)).attr("x2", x(year)).attr("opacity", 1);
 
-      // Tooltip: the year, n, and the % of each category (the top band is listed first)
-      let html = "<b>Born around " + year + "</b> ";
-      html += '<span style="opacity:.7">(n = ' + row.n.toLocaleString("en-US") + ")</span>";
+      // Tooltip: the year and the % of each category (the top band is listed first)
+      let html = "<b>Born around " + year + "</b>";
       for (let c = cats.length - 1; c >= 0; c--) {
         let name = cats[c];
         if (name.length > 34) {
