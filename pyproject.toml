@@ -1,7 +1,7 @@
 [project]
 name = "interactive"
 version = "0.1.0"
-description = "Add your description here"
+description = "Interactive visualization of the ENSSEX 2022-23 survey (Chile), by generation"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

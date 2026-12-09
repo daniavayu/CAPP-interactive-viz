@@ -24,7 +24,7 @@ The interactive is a single page that is read from top to bottom, with two secti
    Below the explorer, **How did the first time happen?** shows stacked areas, by year of birth, of *with whom* (Q62)
    and *why* (Q63) people had their first sexual intercourse. Hover for values, click a band to highlight it.
 
-To open it, double-click `app/index.html`.
+To open it, double-click `app/index.html` (no server or installation needed; the root `index.html` simply redirects there, so the repository can also be served with GitHub Pages).
 
 ![Start here: the journey](docs/screenshot-journey.png)
 
@@ -48,15 +48,11 @@ To open it, double-click `app/index.html`.
   describes the population, not only the sample. Standard errors use the complex survey design (strata
   `varstrat`, clusters `varunit`, Taylor linearisation, single-PSU strata treated as certainty units, subpopulation
   estimation). Confidence intervals are `estimate ± 1.96 SE`, clipped to 0-100.
-  Independent checks: (1) all 1,159 estimates were recomputed
-  with R's `survey` package (strata `varstrat`, clusters `varunit`, weight `w_personas_cal`) and match the Python
-  results to within 0.0001 percentage points, with identical sample sizes; (2) with the Ministry's convention
+  Independent check: with the Ministry's convention
   (NS/NR in the denominator) the same data reproduce the Ministry's published figures exactly: 62.3 % (men) and 65.8 %
   (women) aged 18-29 who used a contraceptive method at first sex (Ministry of Health, *Primeros resultados*, October 2023),
   and 80.8 % agreement that homosexuality is as valid as any other way of living sexuality and 44.7 % rating school sex
   education as bad or very bad (headline figures of the Ministry's results, as reported in the press).
-  (3) every number that the journey shows (the sentences under the histogram and the overview of each of the 18 combinations of generation and sex)
-  was recomputed directly from the microdata in R and matches what the page displays.
 - **Generations**: decade of birth, using the exact year of birth reported in the survey (`fecha_nacimiento_ano`). Fieldwork was August to December 2022 (the interview date `fecha` in the data; the user manual's table says 2023, which contradicts the data and the Ministry's own presentation of results in October 2023). Decades of birth:
   ≤1959, 1960s, 1970s, 1980s, 1990s, 2000s.
 - **Age milestones** ("by age X"): the base is people who have *completed* age X (aged X+1 or more), because
@@ -77,6 +73,18 @@ To open it, double-click `app/index.html`.
   age ~22. In the last section, the last birth years only include people who already had sex, which may over-represent early
   starters.
 
+## Reproducing the data
+
+The page already contains its data (`app/generations_data.js`, `app/first_time_data.js`), so nothing needs to be run to view it.
+To rebuild the data from the raw survey (Python 3.13 with [uv](https://docs.astral.sh/uv/)), from the project root:
+
+```
+uv sync
+uv run python data_prep/build_indicators.py     # estimates -> data/processed/*.csv
+uv run python data_prep/export_site_data.py     # -> app/generations_data.js
+uv run python data_prep/export_first_time.py    # -> app/first_time_data.js
+```
+
 ## Repository structure
 
 ```
@@ -87,6 +95,5 @@ docs/                 screenshots used in this README
 literature/           ENSSEX codebook / manual and the 1998 COSECON synthesis
 milestones/           course milestone documents
 mockup/               early mockups from the first milestone
-figures/              exploratory figure
 enssex_exploration.ipynb   first exploration of the survey
 ```
